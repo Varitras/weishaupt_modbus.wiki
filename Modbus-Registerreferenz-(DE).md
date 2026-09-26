@@ -119,7 +119,7 @@ HK2–4: gleiche Register mit Offset **+100 / +200 / +300** (Datenpunktliste). H
 | `33109` | Regenerativ (Anforderung Vorlauf) | 4 | R | Temperatur | −50…500 °C (2025 offiziell) |
 | `33110` | Puffer | 4 | R | Temperatur | −50…500 °C (2025 offiziell) |
 | `33111` | Summenvorlauf (B7) | 4 | R | Temperatur | −50…500 °C (2025 offiziell) |
-| `33126` | unbekannt ⚠️ | 4 | R | ? | Scan-Fund; antwortet (live 0); nirgends dokumentiert |
+| `33126` | Elektrische Leistungsaufnahme ⚠️ | 4 | R | Zahl, W | 0…65535 W, im Stillstand 0; nirgends dokumentiert. An einer WBB 12 gegen einen externen Zähler geprüft (Heizbetrieb bis 1 kW): folgt ihm mit r = 0,97, etwa 80 W darunter – Umwälzpumpe und Regler sind nicht enthalten. Ältere Firmware liefert es vermutlich nicht (unbestätigt). evcc liest es genauso. |
 | `43101` | Konfiguration | 3 | R | Status | Konfig-Code (live 4) |
 | `43102` | Ruhemodus | 3 | R | Auswahl | Code (live 0) |
 | `43103` | Pumpe Einschaltart | 3 | R | Auswahl | Code (live 1) |

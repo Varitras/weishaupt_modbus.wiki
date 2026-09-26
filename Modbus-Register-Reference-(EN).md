@@ -119,7 +119,7 @@ HC2–4: same registers with offset **+100 / +200 / +300** (data-point list). HC
 | `33109` | Regenerative (flow demand) | 4 | R | Temperature | −50…500 °C (2025 official) |
 | `33110` | Buffer | 4 | R | Temperature | −50…500 °C (2025 official) |
 | `33111` | Common flow (B7) | 4 | R | Temperature | −50…500 °C (2025 official) |
-| `33126` | unknown ⚠️ | 4 | R | ? | scan find; responds (live 0); documented nowhere |
+| `33126` | Electrical power consumption ⚠️ | 4 | R | Number, W | 0…65535 W, 0 at standstill; documented nowhere. Checked against an external meter on a WBB 12 (heating, up to 1 kW): tracks it with r = 0.97, about 80 W below — the circulation pump and the controller are not included. Older firmware may not serve it (unconfirmed). evcc reads it the same way. |
 | `43101` | Configuration | 3 | R | Status | config code (live 4) |
 | `43102` | Quiet mode | 3 | R | Selection | code (live 0) |
 | `43103` | Pump start mode | 3 | R | Selection | code (live 1) |
