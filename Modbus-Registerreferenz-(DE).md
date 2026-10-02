@@ -94,7 +94,7 @@ HK2–4: gleiche Register mit Offset **+100 / +200 / +300** (Datenpunktliste). H
 
 | Adresse | Name | FC | Zugriff | Format | Wertebereich / Kodierung |
 |---|---|---|---|---|---|
-| `32101` | WW-Solltemperatur | 4 | R | Sollwert | −32768 / 1 = keine Anforderung · 50…5000 = 5,0…500,0 °C |
+| `32101` | WW-Solltemperatur | 4 | R | Sollwert | die gerade gültige Warmwasser-Solltemperatur (z. B. Normal oder Absenk), **nicht** der Vorlauf-Sollwert, den die Wärmepumpe während einer WW-Ladung anfährt – dafür gibt es kein Register (nur die lokale Weboberfläche zeigt ihn, Info › Wärmepumpe › „Solltemperatur“). −32768 / 1 = keine Anforderung · 50…5000 = 5,0…500,0 °C |
 | `32102` | WW-Temperatur | 4 | R | Temperatur | −50…500 °C |
 | `42101` | WW-Konfiguration | 3 | R | Status | 0 = AUS · 1 = Umlenkventil · 8 = Pumpe |
 | `42102` | Warmwasser-Push | 3 | R/W | Auswahl | 0 = AUS · 5…240 min |
@@ -169,9 +169,9 @@ HK2–4: gleiche Register mit Offset **+100 / +200 / +300** (Datenpunktliste). H
 | `35104` | Eingang H1.3 | 4 | R | Sensor | wie H1.2. Live `0x8000` (kein Sensor), Konfig 45104 = 4 |
 | `35105` | Eingang H1.4 | 4 | R | Sensor | wie H1.2. Live **0** bei Konfig 45105 = 3 – derselbe Code wie H1.2, das aber den Digital-Sonderwert liefert; Bedeutung der 0 hier unklar |
 | `35106` | Eingang H1.5 | 4 | R | Sensor | wie H1.2. Live `0x8000` (kein Sensor), Konfig 45106 = 4 |
-| `35107` | Eingang DE1 ⚠️ | 4 | R | Digital | derselbe Dokumentationswiderspruch wie 35102 (Format Digital, Wert-Text „Zählerstand 0…65535 h“); vermutlich 0 = AUS · 1 = EIN. Live 0, Eingang nicht vorhanden (45107 = 0xFFFF) |
-| `35108` | Eingang DE2 ⚠️ | 4 | R | Digital | wie DE1. Live 0, Eingang nicht vorhanden (45108 = 0xFFFF) |
-| `45101`–`45108` | Konfiguration SGR1 · SGR2 · H1.2 · H1.3 · H1.4 · H1.5 · DE1 · DE2 | 3 | R | Status | Funktionscode des Eingangs; 0xFFFF = Eingang nicht vorhanden. Live 1/2/3/4/3/4/0xFFFF/0xFFFF. Die Zahlencodes sind nirgends dokumentiert; das Handbuch (WBB 12…20, Kap. 6.7.7) nennt nur die wählbaren Funktionen: SG Ready, Erhöhter Betrieb, EVU-Sperre, HK-Sperre, Umschaltung Hz/Kü, Ruhemodus, Not-Aus, System Standby, Erzeugersperre HZ / WW / HZ+WW, Warmwasser Standby / Absenk / Normal / PUSH, Taupunktwächter, Heizkreis Standby / Absenk / Normal / Komfort; dazu die Beschaltung (Schließer / Öffner). SG Ready belegt SGR1 und SGR2 als Paar |
+| `35107` | Eingang DE1 ⚠️ | 4 | R | Digital | derselbe Dokumentationswiderspruch wie 35102 (Format Digital, Wert-Text „Zählerstand 0…65535 h“); vermutlich 0 = AUS · 1 = EIN. Live 0, Funktion Aus (45107 = 0xFFFF) |
+| `35108` | Eingang DE2 ⚠️ | 4 | R | Digital | wie DE1. Live 0, Funktion Aus (45108 = 0xFFFF) |
+| `45101`–`45108` | Konfiguration SGR1 · SGR2 · H1.2 · H1.3 · H1.4 · H1.5 · DE1 · DE2 | 3 | R | Status | die **aktuell eingestellte** Funktion des Eingangs als Code. Live geprüft (Oktober 2026): DE1 im Portal von *Aus* auf *EVU-Sperre* gestellt → 45107 sofort von 0xFFFF auf 1, zurückgestellt wieder 0xFFFF. **Codes** – die Werte der Auswahllisten der lokalen Weboberfläche, passend zu SGR1 = 1, SGR2 = 2 und dem DE1-Test: 0 = SG Ready (nur SGR1) · 1 = EVU-Sperre · 2 = Erhöhter Betrieb · 3 = HK-Sperre · 4 = Umschaltung Hz/Kü · 5 = Ruhemodus · 6 = Not-Aus · 7 = System Standby · 8 / 9 / 10 = Erzeugersperre HZ / WW / HZ und WW · 11–14 = Warmwasser Standby / Absenk / Normal / PUSH · 15 = Taupunktwächter · 16–19 = Heizkreis 1 Standby / Absenk / Normal / Komfort · 33 = 2. WEZ · 34 = Sperre Verdichter · 35 = Leistungsbegrenzung + Sperre (nur SGR1) · 36 = Leistungsbegrenzung · 0xFFFF = Aus (keine Funktion). Live 1/2/3/4/3/4/0xFFFF/0xFFFF (SGR1 auf EVU-Sperre umgestellt, werkseitig SG Ready). ⚠️ **H1-Klemmen ungeklärt:** Weboberfläche und Portal bieten nur „Eingang H1.3“ an, dort HK-Sperre (3). Modbus liefert 45103 = 3 (dazu 35103 = Digitalstatus AUS) und 45104 = 4. Entweder gehört 45103/35103 zur Klemme H1.3, oder die H1-Register kodieren etwas anderes. Zu jeder Funktion gehört die Beschaltung (Schließer / Öffner); SG Ready belegt SGR1 und SGR2 als Paar |
 
 > ℹ️ Die `weishaupt_modbus`-Integration nennt H1.2–H1.5 (35103–35106) weiterhin *Ausgang* - der Name trägt die Unique-ID der Entity und kann nicht geändert werden; die Datenpunktliste nennt sie *Eingang*, Multifunktions-Klemmen.
 
@@ -192,7 +192,7 @@ Alle FC4, R, unsigned 0…65535 kWh. Suffix: `x1` = heute · `x2` = gestern · `
 | `36701`–`36704` | Elektrische Energie ⚠️ | kWh · undokumentiert — nützlich für COP / Arbeitszahl |
 | `36801` | unbekannt ⚠️ | antwortet (live 0); Bedeutung unklar |
 
-> ⚠️ **Jahresregister (x4) liefern 0** an jedem bisher gesehenen Regler - eine WBB nach mehreren Betriebsjahren (Display und Portal zeigen 6705 kWh) und der Evoblock-WEB-Scan in Upstream #193. Ein Scan über den ganzen Adressraum fand die Jahressumme in keinem anderen Register. `36x04` als nicht bedient betrachten; die Jahressumme gibt es nur im Display und im WEM-Portal.
+> ⚠️ **Jahresregister (x4) liefern 0** an jedem bisher gesehenen Regler - eine WBB nach mehreren Betriebsjahren (Display und Portal zeigen 6705 kWh) und der Evoblock-WEB-Scan in Upstream #193. Ein Scan über den ganzen Adressraum fand die Jahressumme in keinem anderen Register. `36x04` als nicht bedient betrachten; die Jahressumme gibt es nur im Display, im WEM-Portal und in der lokalen Weboberfläche (Info › Statistik, mit drei Nachkommastellen).
 >
 > ℹ️ *Gesamt-Energie II* (366xx) war an der WBB identisch mit *Gesamt-Energie* (361xx) bei Abtau-Energie 0 - möglicherweise Gesamt inkl. Abtauen; unbestätigt. Gestern-Werte (x2) ändern sich einmal täglich und können fallen: kein steigender Zähler.
 

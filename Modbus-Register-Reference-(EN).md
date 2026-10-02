@@ -94,7 +94,7 @@ HC2–4: same registers with offset **+100 / +200 / +300** (data-point list). HC
 
 | Address | Name | FC | Access | Format | Value range / encoding |
 |---|---|---|---|---|---|
-| `32101` | DHW setpoint temperature | 4 | R | Setpoint | −32768 / 1 = no demand · 50…5000 = 5.0…500.0 °C |
+| `32101` | DHW setpoint temperature | 4 | R | Setpoint | the DHW setpoint in force right now (e.g. normal or setback), **not** the flow setpoint the heat pump runs during a DHW charge – that one has no register (only the local web interface shows it, Info › Wärmepumpe › "Solltemperatur"). −32768 / 1 = no demand · 50…5000 = 5.0…500.0 °C |
 | `32102` | DHW temperature | 4 | R | Temperature | −50…500 °C |
 | `42101` | DHW configuration | 3 | R | Status | 0 = OFF · 1 = diverter valve · 8 = pump |
 | `42102` | DHW push | 3 | R/W | Selection | 0 = OFF · 5…240 min |
@@ -169,9 +169,9 @@ HC2–4: same registers with offset **+100 / +200 / +300** (data-point list). HC
 | `35104` | Input H1.3 | 4 | R | Sensor | like H1.2. Live `0x8000` (no sensor), config 45104 = 4 |
 | `35105` | Input H1.4 | 4 | R | Sensor | like H1.2. Live **0** with config 45105 = 3 - the same config code as H1.2, which reports the digital special value instead; meaning of 0 here unknown |
 | `35106` | Input H1.5 | 4 | R | Sensor | like H1.2. Live `0x8000` (no sensor), config 45106 = 4 |
-| `35107` | Input DE1 ⚠️ | 4 | R | Digital | same documented inconsistency as 35102 (Format Digital, value text "counter 0…65535 h"); most likely 0 = OFF · 1 = ON. Live 0, input not present (45107 = 0xFFFF) |
-| `35108` | Input DE2 ⚠️ | 4 | R | Digital | as DE1. Live 0, input not present (45108 = 0xFFFF) |
-| `45101`–`45108` | Configuration SGR1 · SGR2 · H1.2 · H1.3 · H1.4 · H1.5 · DE1 · DE2 | 3 | R | Status | function code of the input; 0xFFFF = input not present. Live 1/2/3/4/3/4/0xFFFF/0xFFFF. The numeric codes are documented nowhere; the manual (WBB 12…20, ch. 6.7.7) only names the functions an input can take: SG Ready, elevated operation, utility lock, heating-circuit lock, heat/cool switchover, quiet mode, emergency off, system standby, generator lock (HC / DHW / both), DHW standby / setback / normal / push, dew-point guard, heating circuit standby / setback / normal / comfort; plus the contact type (normally open / closed). SG Ready occupies SGR1 and SGR2 as a pair |
+| `35107` | Input DE1 ⚠️ | 4 | R | Digital | same documented inconsistency as 35102 (Format Digital, value text "counter 0…65535 h"); most likely 0 = OFF · 1 = ON. Live 0, function off (45107 = 0xFFFF) |
+| `35108` | Input DE2 ⚠️ | 4 | R | Digital | as DE1. Live 0, function off (45108 = 0xFFFF) |
+| `45101`–`45108` | Configuration SGR1 · SGR2 · H1.2 · H1.3 · H1.4 · H1.5 · DE1 · DE2 | 3 | R | Status | the **currently set** function of the input, as a code. Checked live (October 2026): DE1 switched in the portal from *off* to *utility lock* → 45107 went from 0xFFFF to 1 at once, and back to 0xFFFF when reset. **Codes** – the values of the local web interface's selection lists, matching SGR1 = 1, SGR2 = 2 and the DE1 test: 0 = SG Ready (SGR1 only) · 1 = utility lock (EVU-Sperre) · 2 = elevated operation · 3 = heating-circuit lock · 4 = heat/cool switchover · 5 = quiet mode · 6 = emergency off · 7 = system standby · 8 / 9 / 10 = generator lock HC / DHW / HC and DHW · 11–14 = DHW standby / setback / normal / push · 15 = dew-point guard · 16–19 = heating circuit 1 standby / setback / normal / comfort · 33 = 2nd heat source · 34 = compressor lock · 35 = power limitation + lock (SGR1 only) · 36 = power limitation · 0xFFFF = off (no function). Live 1/2/3/4/3/4/0xFFFF/0xFFFF (SGR1 switched to utility lock, factory default SG Ready). ⚠️ **H1 terminals unresolved:** the web interface and the portal offer only "input H1.3", set to heating-circuit lock (3). Modbus reads 45103 = 3 (with 35103 = digital status OFF) and 45104 = 4. Either 45103/35103 belong to terminal H1.3, or the H1 registers encode something else. Every function comes with a contact type (normally open / closed); SG Ready occupies SGR1 and SGR2 as a pair |
 
 > ℹ️ The `weishaupt_modbus` integration still names H1.2–H1.5 (35103–35106) *Ausgang* (output) - the name carries the entity's unique id and cannot change; the data-point list calls them inputs (*Eingang*), multifunction terminals.
 
@@ -192,7 +192,7 @@ All FC4, R, unsigned 0…65535 kWh. Suffix: `x1` = today · `x2` = yesterday · 
 | `36701`–`36704` | Electrical energy ⚠️ | kWh · undocumented — useful for COP/SPF |
 | `36801` | unknown ⚠️ | responds (live 0); meaning unclear |
 
-> ⚠️ **Year registers (x4) read 0** on every controller seen - a WBB in service for years (display and portal show 6705 kWh) and the Evoblock WEB scan in upstream #193. A full-range scan found the yearly total in no other register. Treat `36x04` as not served; the yearly total exists on the display and in the WEM portal only.
+> ⚠️ **Year registers (x4) read 0** on every controller seen - a WBB in service for years (display and portal show 6705 kWh) and the Evoblock WEB scan in upstream #193. A full-range scan found the yearly total in no other register. Treat `36x04` as not served; the yearly total exists on the display, in the WEM portal and in the local web interface only (Info › Statistik, three decimals).
 >
 > ℹ️ *Total energy II* (366xx) equalled *Total energy* (361xx) on the WBB with defrost energy at 0 - possibly total including defrost; unconfirmed. Yesterday (x2) values change once a day and can fall: not a rising meter.
 
