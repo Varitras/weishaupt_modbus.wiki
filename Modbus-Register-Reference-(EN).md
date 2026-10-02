@@ -111,14 +111,14 @@ HC2–4: same registers with offset **+100 / +200 / +300** (data-point list). HC
 | `33101` | Operation | 4 | R | Status | 0…43 → [code table below](#operating-status-display--codes-043) |
 | `33102` | Fault message | 4 | R | Status | 0 = fault · 1 = fault-free |
 | `33103` | Power demand | 4 | R | Percent | 0…100 % |
-| `33104` | Flow temperature | 4 | R | Temperature | −50…500 °C |
-| `33105` | Return temperature | 4 | R | Temperature | −50…500 °C |
+| `33104` | Flow temperature | 4 | R | Temperature | −50…500 °C · sensor **B4**, the condenser flow sensor (manual WBB 12…20, ch. 6.7.1.2), right at the heat pump's outlet. Live in 0.5 K steps |
+| `33105` | Return temperature | 4 | R | Temperature | −50…500 °C · sensor **B9** (manual). Live in 0.5 K steps. Spread over the heat pump = 33104 − 33105 |
 | `33106` | Evaporation temperature ⚠️ | 4 | R | Temperature | undocumented; plausible live |
 | `33107` | Compressor suction gas temp. ⚠️ | 4 | R | Temperature | undocumented; plausible live |
 | `33108` | Hydraulic separator | 4 | R | Temperature | −50…500 °C (2025 official) |
 | `33109` | Regenerative (flow demand) | 4 | R | Temperature | −50…500 °C (2025 official) |
 | `33110` | Buffer | 4 | R | Temperature | −50…500 °C (2025 official) |
-| `33111` | Common flow (B7) | 4 | R | Temperature | −50…500 °C (2025 official) |
+| `33111` | Common flow (B7) | 4 | R | Temperature | −50…500 °C (2025 official) · the manual's outlet flow sensor (B7), the heating circuit's flow temperature. 0.1 K steps, **but refreshed by the controller only every ~3 minutes** (live, October 2026): against the continuously refreshed return, B7 − 33105 goes negative while starting and double-digit after a stop. Equal to 33104 at rest |
 | `33126` | Electrical power consumption ⚠️ | 4 | R | Number, W | 0…65535 W, 0 at standstill; documented nowhere. Checked against an external meter on a WBB 12 (heating, up to 1 kW): tracks it with r = 0.97, about 80 W below — the circulation pump and the controller are not included. Older firmware may not serve it (unconfirmed). evcc reads it the same way. |
 | `43101` | Configuration | 3 | R | Status | config code (live 4) |
 | `43102` | Quiet mode | 3 | R | Selection | code (live 0) |
@@ -127,7 +127,7 @@ HC2–4: same registers with offset **+100 / +200 / +300** (data-point list). HC
 | `43105` | Pump power cooling | 3 | R | Percent | 0…100 % |
 | `43106` | Pump power DHW | 3 | R | Percent | 0…100 % |
 | `43107` | Pump power defrost | 3 | R | Percent | 0…100 % |
-| `43108` | Flow rate heating | 3 | R | Flow rate | ÷100 → m³/h (live 1.68) |
+| `43108` | Flow rate heating | 3 | R | Flow rate | ÷100 → m³/h (live 1.68). The indoor unit's flow sensor is B10 per the manual; whether 43108–43110 carry its actual value or a setting is open. The local web interface shows the actual value (0.0 at rest, 1.7 m³/h during a DHW charge) |
 | `43109` | Flow rate cooling | 3 | R | Flow rate | ÷100 → m³/h |
 | `43110` | Flow rate DHW | 3 | R | Flow rate | ÷100 → m³/h |
 

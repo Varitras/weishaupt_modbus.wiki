@@ -111,14 +111,14 @@ HK2–4: gleiche Register mit Offset **+100 / +200 / +300** (Datenpunktliste). H
 | `33101` | Betrieb | 4 | R | Status | 0…43 → [Code-Tabelle unten](#betriebsstatusanzeige--codes-043) |
 | `33102` | Störmeldung | 4 | R | Status | 0 = Störung · 1 = störungsfrei |
 | `33103` | Leistungsanforderung | 4 | R | Prozent | 0…100 % |
-| `33104` | Vorlauftemperatur | 4 | R | Temperatur | −50…500 °C |
-| `33105` | Rücklauftemperatur | 4 | R | Temperatur | −50…500 °C |
+| `33104` | Vorlauftemperatur | 4 | R | Temperatur | −50…500 °C · Fühler **B4** „Vorlauffühler Verflüssiger“ (Handbuch WBB 12…20, Kap. 6.7.1.2), direkt am Ausgang der Wärmepumpe. Live in 0,5-K-Schritten |
+| `33105` | Rücklauftemperatur | 4 | R | Temperatur | −50…500 °C · Fühler **B9** (Handbuch). Live in 0,5-K-Schritten. Spreizung über die Wärmepumpe = 33104 − 33105 |
 | `33106` | Verdampfungstemperatur ⚠️ | 4 | R | Temperatur | undokumentiert; live plausibel |
 | `33107` | Verdichtersauggastemp. ⚠️ | 4 | R | Temperatur | undokumentiert; live plausibel |
 | `33108` | Weiche | 4 | R | Temperatur | −50…500 °C (2025 offiziell) |
 | `33109` | Regenerativ (Anforderung Vorlauf) | 4 | R | Temperatur | −50…500 °C (2025 offiziell) |
 | `33110` | Puffer | 4 | R | Temperatur | −50…500 °C (2025 offiziell) |
-| `33111` | Summenvorlauf (B7) | 4 | R | Temperatur | −50…500 °C (2025 offiziell) |
+| `33111` | Summenvorlauf (B7) | 4 | R | Temperatur | −50…500 °C (2025 offiziell) · im Handbuch „Vorlauffühler Austritt (B7)“, die Vorlauftemperatur des Heizkreises. 0,1-K-Schritte, **aber vom Regler nur alle ~3 Minuten aktualisiert** (live, Oktober 2026): gegen den laufend aktualisierten Rücklauf ergibt B7 − 33105 beim Anlaufen negative und nach dem Stopp zweistellige Spreizungen. Im Ruhezustand gleich 33104 |
 | `33126` | Elektrische Leistungsaufnahme ⚠️ | 4 | R | Zahl, W | 0…65535 W, im Stillstand 0; nirgends dokumentiert. An einer WBB 12 gegen einen externen Zähler geprüft (Heizbetrieb bis 1 kW): folgt ihm mit r = 0,97, etwa 80 W darunter – Umwälzpumpe und Regler sind nicht enthalten. Ältere Firmware liefert es vermutlich nicht (unbestätigt). evcc liest es genauso. |
 | `43101` | Konfiguration | 3 | R | Status | Konfig-Code (live 4) |
 | `43102` | Ruhemodus | 3 | R | Auswahl | Code (live 0) |
@@ -127,7 +127,7 @@ HK2–4: gleiche Register mit Offset **+100 / +200 / +300** (Datenpunktliste). H
 | `43105` | Pumpe Leistung Kühlen | 3 | R | Prozent | 0…100 % |
 | `43106` | Pumpe Leistung Warmwasser | 3 | R | Prozent | 0…100 % |
 | `43107` | Pumpe Leistung Abtaubetrieb | 3 | R | Prozent | 0…100 % |
-| `43108` | Volumenstrom Heizen | 3 | R | Volumenstrom | ÷100 → m³/h (live 1,68) |
+| `43108` | Volumenstrom Heizen | 3 | R | Volumenstrom | ÷100 → m³/h (live 1,68). Der Durchflusssensor im Innengerät ist laut Handbuch B10; ob 43108–43110 dessen Ist-Wert oder einen Einstellwert liefern, ist offen. Die lokale Weboberfläche zeigt den Ist-Wert (Stillstand 0,0, WW-Ladung 1,7 m³/h) |
 | `43109` | Volumenstrom Kühlen | 3 | R | Volumenstrom | ÷100 → m³/h |
 | `43110` | Volumenstrom Warmwasser | 3 | R | Volumenstrom | ÷100 → m³/h |
 
