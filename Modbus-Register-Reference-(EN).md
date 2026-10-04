@@ -74,7 +74,7 @@ HC2–4: same registers with offset **+100 / +200 / +300** (data-point list). HC
 | `31103` | Room humidity | 4 | R | Percent | 0…100 % · `0xFFFF` = no value |
 | `31104` | Flow setpoint temperature | 4 | R | Setpoint | −32768 / 1 = no demand · 50…5000 = 5.0…500.0 °C |
 | `31105` | Flow temperature (heating) | 4 | R | Temperature | −50…500 °C |
-| `31106` | unknown ⚠️ | 4 | R | ? | undocumented; responds (live 0) |
+| `31106` | Operating mode (copy) ⚠️ | 4 | R | Status | undocumented · copy of `41103` (0=AUTO · 1=COMFORT · 2=NORMAL · 3=LOWERING seen); followed every mode change in the same poll, read 0 in AUTO with a time program fixed at comfort, so **not** the effective level. Room unit, holiday program, lock input untested |
 | `41101` | Heating configuration | 3 | R | Status | 0=OFF · 1=PUMP CIRCUIT · 2=MIXED CIRCUIT · 3=SETPOINT (pump M1) |
 | `41102` | Demand type ⚠️ | 3 | R/W | Selection | 0=OFF · 1=weather-compensated · 2=room-guided · 3=constant. Live-verified on WSB8 and WBB20 (upstream #126); the menu offers *room-guided* only with a room unit. The 2022 xlsx (2=constant) is wrong; not in the 2025 list |
 | `41103` | Operating mode | 3 | R/W | Selection | 0=AUTO · 1=COMFORT · 2=NORMAL · 3=SETBACK · 4=STANDBY |

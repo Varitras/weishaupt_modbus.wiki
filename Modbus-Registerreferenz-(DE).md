@@ -74,7 +74,7 @@ HK2–4: gleiche Register mit Offset **+100 / +200 / +300** (Datenpunktliste). H
 | `31103` | Raumfeuchte | 4 | R | Prozent | 0…100 % · `0xFFFF` = kein Wert |
 | `31104` | Vorlaufsolltemperatur | 4 | R | Sollwert | −32768 / 1 = keine Anforderung · 50…5000 = 5,0…500,0 °C |
 | `31105` | Vorlauftemperatur (HZ) | 4 | R | Temperatur | −50…500 °C |
-| `31106` | unbekannt ⚠️ | 4 | R | ? | undokumentiert; antwortet (live 0) |
+| `31106` | Betriebsart (Kopie) ⚠️ | 4 | R | Status | undokumentiert · Kopie von `41103` (0=AUTOMATIK · 1=KOMFORT · 2=NORMAL · 3=ABSENK gesehen); folgte jedem Wechsel im selben Poll, zeigte in AUTOMATIK mit fest auf Komfort stehendem Zeitprogramm 0, also **nicht** die wirksame Stufe. Raumgerät, Urlaubsprogramm, Sperreingang ungeprüft |
 | `41101` | HZ-Konfiguration | 3 | R | Status | 0=AUS · 1=PUMPENKREIS · 2=MISCHKREIS · 3=SOLLWERT (Pumpe M1) |
 | `41102` | Anforderung Typ ⚠️ | 3 | R/W | Auswahl | 0=AUS · 1=witterungsgeführt · 2=raumgeführt · 3=konstant. Live verifiziert an WSB8 und WBB20 (Upstream #126); das Menü zeigt *raumgeführt* nur mit Raumgerät. Die xlsx 2022 (2=konstant) ist falsch; nicht in der 2025-Liste |
 | `41103` | Betriebsart | 3 | R/W | Auswahl | 0=AUTOMATIK · 1=KOMFORT · 2=NORMAL · 3=ABSENK · 4=STANDBY |
