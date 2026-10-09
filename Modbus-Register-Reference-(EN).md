@@ -58,7 +58,7 @@ Re-evaluate on **each** poll — these are not permanent states.
 | `30004` | Warning | 4 | R | Error code | N = warning code · 65535 = no warning |
 | `30005` | Error-free | 4 | R | Status | 0 = error active · 1 = fault-free operation |
 | `30006` | Operating status display | 4 | R | Status | 0…43 → [code table below](#operating-status-display--codes-043) |
-| `40001` | System operating mode | 3 | R/W | Selection | 0=AUTO · 1=HEATING · 2=COOLING · 3=SUMMER · 4=STANDBY · 5=2nd heat gen. |
+| `40001` | System operating mode | 3 | R/W | Selection | 0=AUTO · 1=HEATING · 2=COOLING · 3=SUMMER · 4=STANDBY · 5=2nd heat gen. · 0 and 2 only with cooling enabled (data-point list 2025; WBB manual ch. 6.7.2, cooling release in the heating circuit), 5 only with a second heat source set up. Without the release the controller acknowledges a 0 (counts as a write) but keeps the previous mode (live) |
 | `40002` | SollwertPV (PV power setpoint) | 3 | R/W | PV | unsigned 0…65535 **W**; 0 = function off. Not stored in EEPROM, so no write limit. Documented in data-point list ch. 3.2 / 4.3 |
 
 ---

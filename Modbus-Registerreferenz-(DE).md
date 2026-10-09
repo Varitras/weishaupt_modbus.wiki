@@ -58,7 +58,7 @@ Pro Abfrage neu bewerten — **nicht** permanent.
 | `30004` | Warnung | 4 | R | Fehlercode | N = Warncode · 65535 = keine Warnung |
 | `30005` | Fehlerfrei | 4 | R | Status | 0 = Fehler aktiv · 1 = störungsfreier Betrieb |
 | `30006` | Betriebsstatusanzeige | 4 | R | Status | 0…43 → [Code-Tabelle unten](#betriebsstatusanzeige--codes-043) |
-| `40001` | Systembetriebsart | 3 | R/W | Auswahl | 0=AUTOMATIK · 1=HEIZEN · 2=KÜHLEN · 3=SOMMER · 4=STANDBY · 5=2.WEZ |
+| `40001` | Systembetriebsart | 3 | R/W | Auswahl | 0=AUTOMATIK · 1=HEIZEN · 2=KÜHLEN · 3=SOMMER · 4=STANDBY · 5=2.WEZ · 0 und 2 nur mit Kühlfreigabe (Datenpunktliste 2025; Handbuch WBB Kap. 6.7.2, Freigabe Kühlbetrieb im Heizkreis), 5 nur mit eingerichtetem 2. Wärmeerzeuger. Ohne Freigabe quittiert der Regler eine 0 (zählt als Schreibvorgang), behält aber die bisherige Betriebsart (live) |
 | `40002` | SollwertPV (PV-Leistungsvorgabe) | 3 | R/W | PV | unsigned 0…65535 **W**; 0 = Funktion aus. Wird nicht ins EEPROM geschrieben, daher keine Schreibbegrenzung. Dokumentiert in Datenpunktliste Kap. 3.2 / 4.3 |
 
 ---
