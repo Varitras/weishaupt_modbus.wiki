@@ -1,7 +1,5 @@
 # Migration
 
-behaviour and carries no mark.
-
 ## Upgrading from 1.x
 
 Up to 1.x the integration opened its connection to the controller itself, with
@@ -125,6 +123,7 @@ The recorder raises a notice once per sensor whose statistics changed; open
   [How Data Updates](How-Data-Updates#special-values)).
 - **The write counters are kept with the entry**, no longer in their sensors;
   the counts the sensors held are taken over once.
+
 **From a 2.1 beta with the web interface (2.1.0b1 to 2.1.0b3)**
 
 - **The heating power limit of the web interface** was a sensor until 2.1.0b2

@@ -167,8 +167,8 @@ controller, 10 to 100 % in steps of one.
   unloaded or Home Assistant stops.
 - **The first round**, a login and the three pages, takes at least 20
   seconds, five requests 5 seconds apart; on the project's WBB it
-  took 25 to 50 seconds, longer when a page had to be asked for again
-. It runs after the entry has started, so Home Assistant's
+  took 25 to 50 seconds, longer when a page had to be asked for again.
+  It runs after the entry has started, so Home Assistant's
   start does not wait for it; the sensors show unavailable until it is done.
 - **A page that arrived whole but wrong** is asked for once more. After a
   timeout, a broken connection, an error status or a session dropped right

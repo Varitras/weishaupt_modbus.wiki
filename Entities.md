@@ -12,8 +12,8 @@ were built from.
 - **Heating circuits 2 to 5** only when switched on in the setup or under
   *Reconfigure* (see [[Installation and Setup]]). Circuit 1 is always there.
   A circuit's registers can answer even where the controller has
-  no such circuit (circuits 2-4 on the WBB), with factory values
-, so the integration compares your choice with the
+  no such circuit (circuits 2-4 on the WBB), with factory values,
+  so the integration compares your choice with the
   controller's own setup and raises a repair notice where they differ.
 - **Electrical power (33126)** only where the firmware serves the register,
   decided at the first poll after the integration starts.
