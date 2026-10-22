@@ -34,17 +34,18 @@ the project's WBB.
 
 ## Reading the tables
 
-- **Name** and **German name** are the names Home Assistant shows in English
-  and German. The entity ID follows from the device and the English name, for
+- **Entity** is the name Home Assistant shows in English and, below in
+  italics, in German. The entity ID follows from the device and the English name, for
   example `sensor.wh_system_outside_temperature`; a further heat pump's device
   postfix becomes part of it.
 - **Register** is the Modbus address as Weishaupt's data-point list writes it:
   `3xxxx` input registers, `4xxxx` holding registers. Rows without a register
   are calculated or count something. The full register reference is in
   [[Modbus Register Reference (EN)|Modbus-Register-Reference-(EN)]].
-- **Type** *sensor (setting, read only)* is a register the controller would
-  accept writes to, shown read only to spare its EEPROM.
-- **Values** gives the range and step the integration accepts for a number
+- **Type, values, notes** names the type where it is not a plain sensor.
+  *sensor (setting, read only)* is a register the controller would accept
+  writes to, shown read only to spare its EEPROM.
+- The values give the range and step the integration accepts for a number
   (where checked, the grid of the controller's own menu) and a select's
   options. The controller may allow less at the
   moment, for example *Automatic* and *Cooling* only with cooling enabled.
@@ -54,224 +55,241 @@ the project's WBB.
 
 ## System
 
-| Register | Name | German name | Type | Unit | Values | Notes |
-|---|---|---|---|---|---|---|
-| - | EEPROM writes (today) | EEPROM-Schreibzugriffe (heute) | sensor | - |  | diagnostic |
-| - | EEPROM writes (total) | EEPROM-Schreibzugriffe (gesamt) | sensor | - |  | diagnostic |
-| 30001 | Outside temperature | Aussentemperatur | sensor | °C |  |  |
-| 30002 | Air intake temperature | Luftansaugtemperatur | sensor | °C |  |  |
-| 30003 | Error | Fehler | sensor | - |  |  |
-| 30004 | Warning | Warnung | sensor | - |  |  |
-| 30005 | No error | Fehlerfrei | sensor | - |  |  |
-| 30006 | Operation indicator | Betriebsanzeige | sensor | - |  |  |
-| 40001 | System operation mode | Systembetriebsart | select | - | Automatic, Heating, Cooling, Summer, Standby, 2nd heat source |  |
-| 40002 | PV setpoint | Sollwert PV | number | W | 0 to 65535, step 1 |  |
+| Register | Entity | Unit | Type, values, notes |
+|---|---|---|---|
+| - | EEPROM writes (today)<br>*EEPROM-Schreibzugriffe (heute)* | - | diagnostic |
+| - | EEPROM writes (total)<br>*EEPROM-Schreibzugriffe (gesamt)* | - | diagnostic |
+| 30001 | Outside temperature<br>*Aussentemperatur* | °C |  |
+| 30002 | Air intake temperature<br>*Luftansaugtemperatur* | °C |  |
+| 30003 | Error<br>*Fehler* | - |  |
+| 30004 | Warning<br>*Warnung* | - |  |
+| 30005 | No error<br>*Fehlerfrei* | - |  |
+| 30006 | Operation indicator<br>*Betriebsanzeige* | - |  |
+| 40001 | System operation mode<br>*Systembetriebsart* | - | select; Automatic, Heating, Cooling, Summer, Standby, 2nd heat source |
+| 40002 | PV setpoint<br>*Sollwert PV* | W | number; 0 to 65535, step 1 |
 
 ## Heat pump
 
-| Register | Name | German name | Type | Unit | Values | Notes |
-|---|---|---|---|---|---|---|
-| - | Spread | Spreizung | sensor (calculated) | °C |  |  |
-| - | Heating power | Wärmeleistung | sensor (calculated) | W |  |  |
-| 33101 | Operation | Betrieb | sensor | - |  |  |
-| 33102 | Error message | Störmeldung | sensor | - |  |  |
-| 33103 | Power request | Leistungsanforderung | sensor | % |  |  |
-| 33104 | Feed temperature | Vorlauftemperatur | sensor | °C |  |  |
-| 33105 | Return flow temperature | Rücklauftemperatur | sensor | °C |  |  |
-| 33106 | Evaporation temperature | Verdampfungstemperatur | sensor | °C |  |  |
-| 33107 | Compressor suction gas temp | Verdichtersauggastemp | sensor | °C |  |  |
-| 33108 | Hydraulic separator temperature | Weichentemperatur | sensor | °C |  |  |
-| 33109 | Request(feed regenerative) | Anforderung(Vorlauf regenerativ) | sensor | °C |  |  |
-| 33110 | Buffer temperature | Puffertemperatur? | sensor | °C |  |  |
-| 33111 | Outlet flow temperature (B7) | Vorlauftemperatur Austritt (B7) | sensor | °C |  |  |
-| 33126 | Electrical power | Elektrische Leistung | sensor | W |  |  |
-| 43101 | Configuration | Konfiguration | sensor (setting, read only) | - |  | diagnostic |
-| 43102 | Silent mode | Ruhemodus | sensor (setting, read only) | - |  | diagnostic |
-| 43103 | Pump operation mode | Pumpe Einschaltart | sensor (setting, read only) | - |  | diagnostic |
-| 43104 | Setpoint pump power Heating | Sollwert Pumpe Leistung Heizen | sensor (setting, read only) | % |  | diagnostic |
-| 43105 | Setpoint pump power Cooling | Sollwert Pumpe Leistung Kühlen | sensor (setting, read only) | % |  | diagnostic |
-| 43106 | Setpoint pump power Hot water | Sollwert Pumpe Leistung Warmwasser | sensor (setting, read only) | % |  | diagnostic |
-| 43107 | Setpoint pump power defrost | Sollwert Pumpe Leistung Abtaubetrieb | sensor (setting, read only) | % |  | diagnostic |
-| 43108 | Setpoint volume flow Heating | Sollwert Volumenstrom Heizen | sensor (setting, read only) | m³/h |  | diagnostic |
-| 43109 | Setpoint volume flow Cooling | Sollwert Volumenstrom Kühlen | sensor (setting, read only) | m³/h |  | diagnostic |
-| 43110 | Setpoint volume flow Hot water | Sollwert Volumenstrom Warmwasser | sensor (setting, read only) | m³/h |  | diagnostic |
+| Register | Entity | Unit | Type, values, notes |
+|---|---|---|---|
+| - | Spread<br>*Spreizung* | °C | sensor (calculated) |
+| - | Heating power<br>*Wärmeleistung* | W | sensor (calculated) |
+| 33101 | Operation<br>*Betrieb* | - |  |
+| 33102 | Error message<br>*Störmeldung* | - |  |
+| 33103 | Power request<br>*Leistungsanforderung* | % |  |
+| 33104 | Feed temperature<br>*Vorlauftemperatur* | °C |  |
+| 33105 | Return flow temperature<br>*Rücklauftemperatur* | °C |  |
+| 33106 | Evaporation temperature<br>*Verdampfungstemperatur* | °C |  |
+| 33107 | Compressor suction gas temp<br>*Verdichtersauggastemp* | °C |  |
+| 33108 | Hydraulic separator temperature<br>*Weichentemperatur* | °C |  |
+| 33109 | Request(feed regenerative)<br>*Anforderung(Vorlauf regenerativ)* | °C |  |
+| 33110 | Buffer temperature<br>*Puffertemperatur?* | °C |  |
+| 33111 | Outlet flow temperature (B7)<br>*Vorlauftemperatur Austritt (B7)* | °C |  |
+| 33126 | Electrical power<br>*Elektrische Leistung* | W |  |
+| 43101 | Configuration<br>*Konfiguration* | - | sensor (setting, read only); diagnostic |
+| 43102 | Silent mode<br>*Ruhemodus* | - | sensor (setting, read only); diagnostic |
+| 43103 | Pump operation mode<br>*Pumpe Einschaltart* | - | sensor (setting, read only); diagnostic |
+| 43104 | Setpoint pump power Heating<br>*Sollwert Pumpe Leistung Heizen* | % | sensor (setting, read only); diagnostic |
+| 43105 | Setpoint pump power Cooling<br>*Sollwert Pumpe Leistung Kühlen* | % | sensor (setting, read only); diagnostic |
+| 43106 | Setpoint pump power Hot water<br>*Sollwert Pumpe Leistung Warmwasser* | % | sensor (setting, read only); diagnostic |
+| 43107 | Setpoint pump power defrost<br>*Sollwert Pumpe Leistung Abtaubetrieb* | % | sensor (setting, read only); diagnostic |
+| 43108 | Setpoint volume flow Heating<br>*Sollwert Volumenstrom Heizen* | m³/h | sensor (setting, read only); diagnostic |
+| 43109 | Setpoint volume flow Cooling<br>*Sollwert Volumenstrom Kühlen* | m³/h | sensor (setting, read only); diagnostic |
+| 43110 | Setpoint volume flow Hot water<br>*Sollwert Volumenstrom Warmwasser* | m³/h | sensor (setting, read only); diagnostic |
 
 ## Hot water
 
-| Register | Name | German name | Type | Unit | Values | Notes |
-|---|---|---|---|---|---|---|
-| 32101 | Hot water setpoint temperature | Warmwassersolltemperatur | sensor | °C |  |  |
-| 32102 | Hot water temperature | Warmwassertemperatur | sensor | °C |  |  |
-| 42101 | HW_Configuration | WW_Konfiguration | sensor (setting, read only) | - |  | diagnostic |
-| 42102 | Hot water Push | Warmwasser Push | select | - | off, 5 min, 10 min, … (49 in all) …, 230 min, 235 min, 240 min |  |
-| 42103 | Hot water normal | Warmwasser Normal | number | °C | 20 to 80, step 0.5; at least Hot water lowering |  |
-| 42104 | Hot water lowering | Warmwasser Absenk | number | °C | 10 to 80, step 0.5; at most Hot water normal |  |
-| 42105 | SG Ready increase | SG Ready Anhebung | number | °C | 0 to 30, step 0.5 |  |
-| 42105 | SG Ready increase active | SG Ready Anhebung aktiv | switch | - |  | switches the setpoint off and on |
+| Register | Entity | Unit | Type, values, notes |
+|---|---|---|---|
+| 32101 | Hot water setpoint temperature<br>*Warmwassersolltemperatur* | °C |  |
+| 32102 | Hot water temperature<br>*Warmwassertemperatur* | °C |  |
+| 42101 | HW_Configuration<br>*WW_Konfiguration* | - | sensor (setting, read only); diagnostic |
+| 42102 | Hot water Push<br>*Warmwasser Push* | - | select; off, 5 min, 10 min, … (49 in all) …, 230 min, 235 min, 240 min |
+| 42103 | Hot water normal<br>*Warmwasser Normal* | °C | number; 20 to 80, step 0.5; at least Hot water lowering |
+| 42104 | Hot water lowering<br>*Warmwasser Absenk* | °C | number; 10 to 80, step 0.5; at most Hot water normal |
+| 42105 | SG Ready increase<br>*SG Ready Anhebung* | °C | number; 0 to 30, step 0.5 |
+| 42105 | SG Ready increase active<br>*SG Ready Anhebung aktiv* | - | switch; switches the setpoint off and on |
 
 ## Heating circuit 1 (2 to 5 alike)
 
 Circuits 2 to 5 have the same entities on the devices *WH Heating circuit2* to *WH Heating circuit5*, each register 100 above the one of the circuit before (41103 → 41203 → 41303 …), the names carrying the circuit's number (*Room temperature 2*, *Raumtemperatur 2*; the unnamed register as *Adr. 31206*).
 
-| Register | Name | German name | Type | Unit | Values | Notes |
-|---|---|---|---|---|---|---|
-| 31101 | Room setpoint temperature | Raumsolltemperatur | sensor | °C |  |  |
-| 31102 | Room temperature | Raumtemperatur | sensor | °C |  |  |
-| 31103 | Room humidity | Raumfeuchte | sensor | % |  |  |
-| 31104 | Heat circuit feed setpoint temperature | HZ_Vorlaufsolltemperatur | sensor | °C |  |  |
-| 31105 | Heat circuit feed temperature | HZ_Vorlauftemperatur | sensor | °C |  |  |
-| 31106 | Adr. 31106 | Adr. 31106 | sensor | - |  | disabled by default, diagnostic |
-| 41101 | Heating circuit configuration | HZ_Konfiguration | sensor (setting, read only) | - |  | diagnostic |
-| 41102 | Request type | Anforderung Typ | select | - | off, weather-guided, Room control, constant |  |
-| 41103 | Operation mode | Betriebsart | select | - | Automatic, Comfort, Normal, Lowering mode, Standby |  |
-| 41104 | Pause / Party | Pause / Party | select | - | Pause 12.0h, Pause 11.5h, Pause 11.0h, … (49 in all) …, Party 11.0h, Party 11.5h, Party 12.0h |  |
-| 41105 | Room setpoint temperature comfort | Raumsolltemperatur Komfort | number | °C | 16 to 28, step 0.5; at least Room setpoint temperature normal |  |
-| 41106 | Room setpoint temperature normal | Raumsolltemperatur Normal | number | °C | 16 to 28, step 0.5; at least Room setpoint temperature lowering, at most Room setpoint temperature comfort |  |
-| 41107 | Room setpoint temperature lowering | Raumsolltemperatur Absenk | number | °C | 16 to 28, step 0.5; at most Room setpoint temperature normal |  |
-| 41108 | Heating curve | Heizkennlinie | number | - | 0.05 to 1.5, step 0.05 |  |
-| 41109 | Summer winter changeover | Sommer Winter Umschaltung | number | °C | 3 to 30, step 0.5 |  |
-| 41109 | Summer winter changeover active | Sommer Winter Umschaltung aktiv | switch | - |  | switches the setpoint off and on |
-| 41110 | Heating constant temperature | Heizen Konstanttemperatur | number | °C | 7 to 66, step 0.5 |  |
-| 41110 | Heating constant temperature active | Heizen Konstanttemperatur aktiv | switch | - |  | switches the setpoint off and on |
-| 41111 | Heating constant temp. lowering | Heizen Konstanttemp Absenk | number | °C | 7 to 66, step 0.5 |  |
-| 41111 | Heating constant temp. lowering active | Heizen Konstanttemp Absenk aktiv | switch | - |  | switches the setpoint off and on |
-| 41112 | Cooling constant temperature | Kühlen Konstanttemperatur | number | °C | 7 to 30, step 0.5 |  |
-| 41112 | Cooling constant temperature active | Kühlen Konstanttemperatur aktiv | switch | - |  | switches the setpoint off and on |
+| Register | Entity | Unit | Type, values, notes |
+|---|---|---|---|
+| 31101 | Room setpoint temperature<br>*Raumsolltemperatur* | °C |  |
+| 31102 | Room temperature<br>*Raumtemperatur* | °C |  |
+| 31103 | Room humidity<br>*Raumfeuchte* | % |  |
+| 31104 | Heat circuit feed setpoint temperature<br>*HZ_Vorlaufsolltemperatur* | °C |  |
+| 31105 | Heat circuit feed temperature<br>*HZ_Vorlauftemperatur* | °C |  |
+| 31106 | Adr. 31106 | - | disabled by default, diagnostic |
+| 41101 | Heating circuit configuration<br>*HZ_Konfiguration* | - | sensor (setting, read only); diagnostic |
+| 41102 | Request type<br>*Anforderung Typ* | - | select; off, weather-guided, Room control, constant |
+| 41103 | Operation mode<br>*Betriebsart* | - | select; Automatic, Comfort, Normal, Lowering mode, Standby |
+| 41104 | Pause / Party | - | select; Pause 12.0h, Pause 11.5h, Pause 11.0h, … (49 in all) …, Party 11.0h, Party 11.5h, Party 12.0h |
+| 41105 | Room setpoint temperature comfort<br>*Raumsolltemperatur Komfort* | °C | number; 16 to 28, step 0.5; at least Room setpoint temperature normal |
+| 41106 | Room setpoint temperature normal<br>*Raumsolltemperatur Normal* | °C | number; 16 to 28, step 0.5; at least Room setpoint temperature lowering, at most Room setpoint temperature comfort |
+| 41107 | Room setpoint temperature lowering<br>*Raumsolltemperatur Absenk* | °C | number; 16 to 28, step 0.5; at most Room setpoint temperature normal |
+| 41108 | Heating curve<br>*Heizkennlinie* | - | number; 0.05 to 1.5, step 0.05 |
+| 41109 | Summer winter changeover<br>*Sommer Winter Umschaltung* | °C | number; 3 to 30, step 0.5 |
+| 41109 | Summer winter changeover active<br>*Sommer Winter Umschaltung aktiv* | - | switch; switches the setpoint off and on |
+| 41110 | Heating constant temperature<br>*Heizen Konstanttemperatur* | °C | number; 7 to 66, step 0.5 |
+| 41110 | Heating constant temperature active<br>*Heizen Konstanttemperatur aktiv* | - | switch; switches the setpoint off and on |
+| 41111 | Heating constant temp. lowering<br>*Heizen Konstanttemp Absenk* | °C | number; 7 to 66, step 0.5 |
+| 41111 | Heating constant temp. lowering active<br>*Heizen Konstanttemp Absenk aktiv* | - | switch; switches the setpoint off and on |
+| 41112 | Cooling constant temperature<br>*Kühlen Konstanttemperatur* | °C | number; 7 to 30, step 0.5 |
+| 41112 | Cooling constant temperature active<br>*Kühlen Konstanttemperatur aktiv* | - | switch; switches the setpoint off and on |
 
 ## 2nd heat source
 
-| Register | Name | German name | Type | Unit | Values | Notes |
-|---|---|---|---|---|---|---|
-| 34101 | Status 2nd heat source | Status 2. WEZ | sensor | - |  |  |
-| 34102 | Operation hours 2nd heat source | Betriebsstunden 2. WEZ | sensor | h |  |  |
-| 34103 | Switching cycles 2nd heat source | Schaltspiele 2. WEZ | sensor | - |  |  |
-| 34104 | Status E-Heater 1 | Status E-Heizung 1 | sensor | - |  |  |
-| 34105 | Status E-Heater 2 | Status E-Heizung 2 | sensor | - |  |  |
-| 34106 | Operation hours E1 | Betriebsstunden E1 | sensor | h |  |  |
-| 34107 | Operation hours E2 | Betriebsstunden E2 | sensor | h |  |  |
-| 44101 | W2_Configuration | W2_Konfiguration | sensor (setting, read only) | - |  | diagnostic |
-| 44102 | Configuration EP1 | Konfiguration EP1 | sensor (setting, read only) | - |  | diagnostic |
-| 44103 | Configuration EP2 | Konfiguration EP2 | sensor (setting, read only) | - |  | diagnostic |
-| 44104 | Limit temperature | Grenztemperatur | number | °C | -20 to 40, step 0.5 |  |
-| 44105 | Bivalence temperature | Bivalenztemperatur | number | °C | -20 to 40, step 0.5 |  |
-| 44106 | Bivalence temperature HW | Bivalenztemperatur WW | number | °C | -20 to 40, step 0.5 |  |
+| Register | Entity | Unit | Type, values, notes |
+|---|---|---|---|
+| 34101 | Status 2nd heat source<br>*Status 2. WEZ* | - |  |
+| 34102 | Operation hours 2nd heat source<br>*Betriebsstunden 2. WEZ* | h |  |
+| 34103 | Switching cycles 2nd heat source<br>*Schaltspiele 2. WEZ* | - |  |
+| 34104 | Status E-Heater 1<br>*Status E-Heizung 1* | - |  |
+| 34105 | Status E-Heater 2<br>*Status E-Heizung 2* | - |  |
+| 34106 | Operation hours E1<br>*Betriebsstunden E1* | h |  |
+| 34107 | Operation hours E2<br>*Betriebsstunden E2* | h |  |
+| 44101 | W2_Configuration<br>*W2_Konfiguration* | - | sensor (setting, read only); diagnostic |
+| 44102 | Configuration EP1<br>*Konfiguration EP1* | - | sensor (setting, read only); diagnostic |
+| 44103 | Configuration EP2<br>*Konfiguration EP2* | - | sensor (setting, read only); diagnostic |
+| 44104 | Limit temperature<br>*Grenztemperatur* | °C | number; -20 to 40, step 0.5 |
+| 44105 | Bivalence temperature<br>*Bivalenztemperatur* | °C | number; -20 to 40, step 0.5 |
+| 44106 | Bivalence temperature HW<br>*Bivalenztemperatur WW* | °C | number; -20 to 40, step 0.5 |
 
 ## Statistics
 
-| Register | Name | German name | Type | Unit | Values | Notes |
-|---|---|---|---|---|---|---|
-| - | Annual performance factor | Jahresarbeitszahl | sensor (calculated) | - |  |  |
-| - | Monthly performance factor | Monatsarbeitszahl | sensor (calculated) | - |  |  |
-| - | Daily performance factor yesterday | Tagesarbeitszahl gestern | sensor (calculated) | - |  |  |
-| - | Daily performance factor today | Tagesarbeitszahl heute | sensor (calculated) | - |  |  |
-| 36101 | Total energy today | Gesamt Energie heute | sensor | kWh |  |  |
-| 36102 | Total energy yesterday | Gesamt Energie gestern | sensor | kWh |  |  |
-| 36103 | Total energy month | Gesamt Energie Monat | sensor | kWh |  |  |
-| 36104 | Total energy year | Gesamt Energie Jahr | sensor | kWh |  |  |
-| 36201 | Heating energy today | Heizen Energie heute | sensor | kWh |  |  |
-| 36202 | Heating energy yesterday | Heizen Energie gestern | sensor | kWh |  |  |
-| 36203 | Heating energy month | Heizen Energie Monat | sensor | kWh |  |  |
-| 36204 | Heating energy year | Heizen Energie Jahr | sensor | kWh |  |  |
-| 36301 | Hot water energy today | Warmwasser Energie heute | sensor | kWh |  |  |
-| 36302 | Hot water energy yesterday | Warmwasser Energie gestern | sensor | kWh |  |  |
-| 36303 | Hot water energy month | Warmwasser Energie Monat | sensor | kWh |  |  |
-| 36304 | Hot water energy year | Warmwasser Energie Jahr | sensor | kWh |  |  |
-| 36401 | Cooling energy today | Kühlen Energie heute | sensor | kWh |  |  |
-| 36402 | Cooling energy yesterday | Kühlen Energie gestern | sensor | kWh |  |  |
-| 36403 | Cooling energy month | Kühlen Energie Monat | sensor | kWh |  |  |
-| 36404 | Cooling energy year | Kühlen Energie Jahr | sensor | kWh |  |  |
-| 36501 | Defrost energy today | Abtauen Energie heute | sensor | kWh |  |  |
-| 36502 | Defrost energy yesterday | Abtauen Energie gestern | sensor | kWh |  |  |
-| 36503 | Defrost energy month | Abtauen Energie Monat | sensor | kWh |  |  |
-| 36504 | Defrost energy year | Abtauen Energie Jahr | sensor | kWh |  |  |
-| 36601 | Total energy II today | Gesamt Energie II heute | sensor | kWh |  |  |
-| 36602 | Total energy II yesterday | Gesamt Energie II gestern | sensor | kWh |  |  |
-| 36603 | Total energy II month | Gesamt Energie II Monat | sensor | kWh |  |  |
-| 36604 | Total energy II year | Gesamt Energie II Jahr | sensor | kWh |  |  |
-| 36701 | Electr. energy today | Elektr. Energie heute | sensor | kWh |  |  |
-| 36702 | Electr. energy yesterday | Elektr. Energie gestern | sensor | kWh |  |  |
-| 36703 | Electr. energy month | Elektr. Energie Monat | sensor | kWh |  |  |
-| 36704 | Electr. energy year | Elektr. Energie Jahr | sensor | kWh |  |  |
-| 36801 | Adr. 36801 | Adr. 36801 | sensor | - |  | disabled by default, diagnostic |
+| Register | Entity | Unit | Type, values, notes |
+|---|---|---|---|
+| - | Annual performance factor<br>*Jahresarbeitszahl* | - | sensor (calculated) |
+| - | Monthly performance factor<br>*Monatsarbeitszahl* | - | sensor (calculated) |
+| - | Daily performance factor yesterday<br>*Tagesarbeitszahl gestern* | - | sensor (calculated) |
+| - | Daily performance factor today<br>*Tagesarbeitszahl heute* | - | sensor (calculated) |
+| 36101 | Total energy today<br>*Gesamt Energie heute* | kWh |  |
+| 36102 | Total energy yesterday<br>*Gesamt Energie gestern* | kWh |  |
+| 36103 | Total energy month<br>*Gesamt Energie Monat* | kWh |  |
+| 36104 | Total energy year<br>*Gesamt Energie Jahr* | kWh |  |
+| 36201 | Heating energy today<br>*Heizen Energie heute* | kWh |  |
+| 36202 | Heating energy yesterday<br>*Heizen Energie gestern* | kWh |  |
+| 36203 | Heating energy month<br>*Heizen Energie Monat* | kWh |  |
+| 36204 | Heating energy year<br>*Heizen Energie Jahr* | kWh |  |
+| 36301 | Hot water energy today<br>*Warmwasser Energie heute* | kWh |  |
+| 36302 | Hot water energy yesterday<br>*Warmwasser Energie gestern* | kWh |  |
+| 36303 | Hot water energy month<br>*Warmwasser Energie Monat* | kWh |  |
+| 36304 | Hot water energy year<br>*Warmwasser Energie Jahr* | kWh |  |
+| 36401 | Cooling energy today<br>*Kühlen Energie heute* | kWh |  |
+| 36402 | Cooling energy yesterday<br>*Kühlen Energie gestern* | kWh |  |
+| 36403 | Cooling energy month<br>*Kühlen Energie Monat* | kWh |  |
+| 36404 | Cooling energy year<br>*Kühlen Energie Jahr* | kWh |  |
+| 36501 | Defrost energy today<br>*Abtauen Energie heute* | kWh |  |
+| 36502 | Defrost energy yesterday<br>*Abtauen Energie gestern* | kWh |  |
+| 36503 | Defrost energy month<br>*Abtauen Energie Monat* | kWh |  |
+| 36504 | Defrost energy year<br>*Abtauen Energie Jahr* | kWh |  |
+| 36601 | Total energy II today<br>*Gesamt Energie II heute* | kWh |  |
+| 36602 | Total energy II yesterday<br>*Gesamt Energie II gestern* | kWh |  |
+| 36603 | Total energy II month<br>*Gesamt Energie II Monat* | kWh |  |
+| 36604 | Total energy II year<br>*Gesamt Energie II Jahr* | kWh |  |
+| 36701 | Electr. energy today<br>*Elektr. Energie heute* | kWh |  |
+| 36702 | Electr. energy yesterday<br>*Elektr. Energie gestern* | kWh |  |
+| 36703 | Electr. energy month<br>*Elektr. Energie Monat* | kWh |  |
+| 36704 | Electr. energy year<br>*Elektr. Energie Jahr* | kWh |  |
+| 36801 | Adr. 36801 | - | disabled by default, diagnostic |
 
 ## Input/output
 
-| Register | Name | German name | Type | Unit | Values | Notes |
-|---|---|---|---|---|---|---|
-| 35101 | SG-Ready 1 | SG-Ready 1 | sensor | - |  |  |
-| 35102 | SG-Ready 2 | SG-Ready 2 | sensor | - |  |  |
-| 35103 | Input H1.2 | Eingang H1.2 | sensor | °C |  |  |
-| 35104 | Input H1.3 | Eingang H1.3 | sensor | °C |  |  |
-| 35105 | Input H1.4 | Eingang H1.4 | sensor | °C |  |  |
-| 35106 | Input H1.5 | Eingang H1.5 | sensor | °C |  |  |
-| 35107 | Input DE1 | Eingang DE1 | sensor | - |  |  |
-| 35108 | Input DE2 | Eingang DE2 | sensor | - |  |  |
-| 45101 | Conf. Input SGR1 | Konf. Eingang SGR1 | sensor (setting, read only) | - |  | diagnostic |
-| 45102 | Conf. Input SGR2 | Konf. Eingang SGR2 | sensor (setting, read only) | - |  | diagnostic |
-| 45103 | Conf. Output H1.2 | Konf. Ausgang H1.2 | sensor (setting, read only) | - |  | diagnostic |
-| 45104 | Conf. Output H1.3 | Konf. Ausgang H1.3 | sensor (setting, read only) | - |  | diagnostic |
-| 45105 | Conf. Output H1.4 | Konf. Ausgang H1.4 | sensor (setting, read only) | - |  | diagnostic |
-| 45106 | Conf. Output H1.5 | Konf. Ausgang H1.5 | sensor (setting, read only) | - |  | diagnostic |
-| 45107 | Conf. Input DE1 | Konf. Eingang DE1 | sensor (setting, read only) | - |  | diagnostic |
-| 45108 | Conf. Input DE2 | Konf. Eingang DE2 | sensor (setting, read only) | - |  | diagnostic |
+| Register | Entity | Unit | Type, values, notes |
+|---|---|---|---|
+| 35101 | SG-Ready 1 | - |  |
+| 35102 | SG-Ready 2 | - |  |
+| 35103 | Input H1.2<br>*Eingang H1.2* | °C |  |
+| 35104 | Input H1.3<br>*Eingang H1.3* | °C |  |
+| 35105 | Input H1.4<br>*Eingang H1.4* | °C |  |
+| 35106 | Input H1.5<br>*Eingang H1.5* | °C |  |
+| 35107 | Input DE1<br>*Eingang DE1* | - |  |
+| 35108 | Input DE2<br>*Eingang DE2* | - |  |
+| 45101 | Conf. Input SGR1<br>*Konf. Eingang SGR1* | - | sensor (setting, read only); diagnostic |
+| 45102 | Conf. Input SGR2<br>*Konf. Eingang SGR2* | - | sensor (setting, read only); diagnostic |
+| 45103 | Conf. Output H1.2<br>*Konf. Ausgang H1.2* | - | sensor (setting, read only); diagnostic |
+| 45104 | Conf. Output H1.3<br>*Konf. Ausgang H1.3* | - | sensor (setting, read only); diagnostic |
+| 45105 | Conf. Output H1.4<br>*Konf. Ausgang H1.4* | - | sensor (setting, read only); diagnostic |
+| 45106 | Conf. Output H1.5<br>*Konf. Ausgang H1.5* | - | sensor (setting, read only); diagnostic |
+| 45107 | Conf. Input DE1<br>*Konf. Eingang DE1* | - | sensor (setting, read only); diagnostic |
+| 45108 | Conf. Input DE2<br>*Konf. Eingang DE2* | - | sensor (setting, read only); diagnostic |
 
 ## Web interface
 
-On the device *WH Web interface* of the web interface's entry. A value is found by its title on the page, in German or in English.
+On the device *WH Web interface* of the web interface's entry. A value is found by its title on the page, in German or, set below in italics, in English.
 
-| Page | Title (German) | Title (English) | Name | German name | Type | Unit | Values | Notes |
-|---|---|---|---|---|---|---|---|---|
-| Info › Wärmepumpe | Außengerät Variante | variant | Outdoor unit variant | Außengerät Variante | sensor | - |  | diagnostic |
-| Info › Wärmepumpe | Betriebsstd. Verdichter | operating hours compresso | Compressor operating hours | Betriebsstunden Verdichter | sensor | h |  |  |
-| Info › Wärmepumpe | Drehzahl Pumpe M1 | pump speed | Pump M1 speed | Drehzahl Pumpe M1 | sensor | % |  |  |
-| Info › Wärmepumpe | Druckgastemperatur | PR GAS TEMP | Discharge gas temperature | Druckgastemperatur | sensor | °C |  |  |
-| Info › Wärmepumpe | EVI Sauggastemperatur | EVI SUC G T | EVI suction gas temperature | EVI-Sauggastemperatur | sensor | °C |  |  |
-| Info › Wärmepumpe | Expansionsventil AG Eintr | INLET TEMP | Outdoor unit expansion valve inlet | Expansionsventil Außengerät Eintritt | sensor | °C |  |  |
-| Info › Wärmepumpe | Hochdruck | HIGH PRESS | High pressure | Hochdruck | sensor | bar |  |  |
-| Info › Wärmepumpe | Ist Leistung | power actual | Actual output | Ist-Leistung | sensor | kW |  |  |
-| Info › Wärmepumpe | Kondensationstemperatur | CONDENS TEMP | Condensing temperature | Kondensationstemperatur | sensor | °C |  |  |
-| Info › Wärmepumpe | Kältemittel IG Austritt | COOLA OUTLET | Indoor unit refrigerant outlet | Kältemittel Innengerät Austritt | sensor | °C |  |  |
-| Info › Wärmepumpe | Mitteldruck | AVER PRESS | Intermediate pressure | Mitteldruck | sensor | bar |  |  |
-| Info › Wärmepumpe | Niederdruck | LOW PRESS | Low pressure | Niederdruck | sensor | bar |  |  |
-| Info › Wärmepumpe | Schaltdifferenz dynamisch | dynamic switching | Dynamic switching difference | Schaltdifferenz dynamisch | sensor | K |  |  |
-| Info › Wärmepumpe | Schaltspiele Abtauen | switching defrost | Defrost cycles | Schaltspiele Abtauen | sensor | - |  |  |
-| Info › Wärmepumpe | Schaltspiele Verdichter | switchings compressor | Compressor starts | Schaltspiele Verdichter | sensor | - |  |  |
-| Info › Wärmepumpe | Soll Leistung | power set | Target output | Soll-Leistung | sensor | kW |  |  |
-| Info › Wärmepumpe | Solltemperatur | setpoint | Heat pump setpoint temperature | Solltemperatur Wärmepumpe | sensor | °C |  |  |
-| Info › Wärmepumpe | Stellung Umschaltventil | change valve | Diverter valve position | Stellung Umschaltventil | sensor | - |  |  |
-| Info › Wärmepumpe | Sättigungstemperatur EVI | SATURAT TEMP | EVI saturation temperature | Sättigungstemperatur EVI | sensor | °C |  |  |
-| Info › Wärmepumpe | Verdichter | compressor | Compressor speed | Drehzahl Verdichter | sensor | rpm |  |  |
-| Info › Wärmepumpe | Version WWP-EC WBB | version WWP-EC WBB | WWP-EC WBB version | Version WWP-EC WBB | sensor | - |  | diagnostic |
-| Info › Wärmepumpe | Version WWP-SG | Version WWP-SG | WWP-SG version | Version WWP-SG | sensor | - |  | diagnostic |
-| Info › Wärmepumpe | Volumenstrom | volume flow | Flow rate | Volumenstrom | sensor | m³/h |  |  |
-| Info › Wärmepumpe | Wärmetauscher AG Austrit | OUTLET TEMP | Outdoor unit heat exchanger outlet | Wärmetauscher Außengerät Austritt | sensor | °C |  |  |
-| Info › Wärmepumpe | Öffnungsgrad EVI | DEG OP EVI | EVI valve opening | Öffnungsgrad EVI | sensor | % |  |  |
-| Info › Wärmepumpe | Öffnungsgrad EXV Heizen | DEG OP EXV H | EXV opening heating | Öffnungsgrad EXV Heizen | sensor | % |  |  |
-| Info › Wärmepumpe | Öffnungsgrad EXV Kühlen | DEGOPEXVCOOL | EXV opening cooling | Öffnungsgrad EXV Kühlen | sensor | % |  |  |
-| Info › Wärmepumpe | Ölsumpftemperatur | OIL SUMP T | Oil sump temperature | Ölsumpftemperatur | sensor | °C |  |  |
-| Info › Wärmepumpe | Überhitzung EVI | EXCESS H EVI | Superheat EVI | Überhitzung EVI | sensor | K |  |  |
-| Info › Wärmepumpe | Überhitzung Heizen | EXCESS HEAT | Superheat heating | Überhitzung Heizen | sensor | K |  |  |
-| Info › Wärmepumpe | Überhitzung Verdichter | EXCESS H COM | Superheat compressor | Überhitzung Verdichter | sensor | K |  |  |
-| Wärmepumpe › Heizen | Leistungsbegrenzung | output limit | Heating power limit | Leistungsbegrenzung Heizen | number | % | 10 to 100, step 1 | configuration |
-| Wärmepumpe › Heizen | Schaltdifferenz | switching difference | Heating switching difference | Schaltdifferenz Heizen | sensor | K |  | diagnostic |
-| Info › Statistik | JAZ Jahr | COP YEAR | Annual performance factor | Jahresarbeitszahl | sensor | - |  |  |
-| Info › Statistik | JAZ gesamt | JAZ | Total performance factor | Arbeitszahl gesamt | sensor | - |  |  |
-| Info › Statistik | elektrische Energie Jahr | ELECTRICAL ENERGY YEAR | Electr. energy year | Elektr. Energie Jahr | sensor | kWh |  |  |
-| Info › Statistik | elektrische Energie Monat | ELECTRICAL ENERGY MONTH | Electr. energy month | Elektr. Energie Monat | sensor | kWh |  |  |
-| Info › Statistik | elektrische Energie Tag | ELECTRICAL ENERGY DAY | Electr. energy today | Elektr. Energie heute | sensor | kWh |  |  |
-| Info › Statistik | th. Energie Heizen Jahr | heat consuption year | Heating energy year | Heizen Energie Jahr | sensor | kWh |  |  |
-| Info › Statistik | th. Energie Heizen Monat | heat consuption month | Heating energy month | Heizen Energie Monat | sensor | kWh |  |  |
-| Info › Statistik | th. Energie Heizen Tag | heat consuption day | Heating energy today | Heizen Energie heute | sensor | kWh |  |  |
-| Info › Statistik | th. Energie WW Jahr | hot water consuption year | Hot water energy year | Warmwasser Energie Jahr | sensor | kWh |  |  |
-| Info › Statistik | th. Energie WW Monat | hot water consuption mont | Hot water energy month | Warmwasser Energie Monat | sensor | kWh |  |  |
-| Info › Statistik | th. Energie WW Tag | hot water consuption day | Hot water energy today | Warmwasser Energie heute | sensor | kWh |  |  |
-| Info › Statistik | th. Energie gesamt Jahr | consuption year | Total energy year | Gesamt Energie Jahr | sensor | kWh |  |  |
-| Info › Statistik | th. Energie gesamt Monat | consuption months | Total energy month | Gesamt Energie Monat | sensor | kWh |  |  |
-| Info › Statistik | th. Energie gesamt Tag | consuption day | Total energy today | Gesamt Energie heute | sensor | kWh |  |  |
-| - | - | - | Answer time | Antwortzeit | sensor | s |  | diagnostic |
-| - | - | - | Failed reads | Fehlgeschlagene Abrufe | sensor | - |  | diagnostic |
-| - | - | - | Incomplete pages | Unvollständige Seiten | sensor | - |  | diagnostic |
-| - | - | - | Logins | Anmeldungen | sensor | - |  | diagnostic |
-| - | - | - | Requests | Anfragen | sensor | - |  | diagnostic |
-| - | - | - | Settings written (today) | Geschriebene Einstellungen (heute) | sensor | - |  | diagnostic |
-| - | - | - | Settings written (total) | Geschriebene Einstellungen (gesamt) | sensor | - |  | diagnostic |
+### Info › Wärmepumpe
+
+| Title on the page | Entity | Unit | Type, values, notes |
+|---|---|---|---|
+| Außengerät Variante<br>*variant* | Outdoor unit variant<br>*Außengerät Variante* | - | diagnostic |
+| Betriebsstd. Verdichter<br>*operating hours compresso* | Compressor operating hours<br>*Betriebsstunden Verdichter* | h |  |
+| Drehzahl Pumpe M1<br>*pump speed* | Pump M1 speed<br>*Drehzahl Pumpe M1* | % |  |
+| Druckgastemperatur<br>*PR GAS TEMP* | Discharge gas temperature<br>*Druckgastemperatur* | °C |  |
+| EVI Sauggastemperatur<br>*EVI SUC G T* | EVI suction gas temperature<br>*EVI-Sauggastemperatur* | °C |  |
+| Expansionsventil AG Eintr<br>*INLET TEMP* | Outdoor unit expansion valve inlet<br>*Expansionsventil Außengerät Eintritt* | °C |  |
+| Hochdruck<br>*HIGH PRESS* | High pressure<br>*Hochdruck* | bar |  |
+| Ist Leistung<br>*power actual* | Actual output<br>*Ist-Leistung* | kW |  |
+| Kondensationstemperatur<br>*CONDENS TEMP* | Condensing temperature<br>*Kondensationstemperatur* | °C |  |
+| Kältemittel IG Austritt<br>*COOLA OUTLET* | Indoor unit refrigerant outlet<br>*Kältemittel Innengerät Austritt* | °C |  |
+| Mitteldruck<br>*AVER PRESS* | Intermediate pressure<br>*Mitteldruck* | bar |  |
+| Niederdruck<br>*LOW PRESS* | Low pressure<br>*Niederdruck* | bar |  |
+| Schaltdifferenz dynamisch<br>*dynamic switching* | Dynamic switching difference<br>*Schaltdifferenz dynamisch* | K |  |
+| Schaltspiele Abtauen<br>*switching defrost* | Defrost cycles<br>*Schaltspiele Abtauen* | - |  |
+| Schaltspiele Verdichter<br>*switchings compressor* | Compressor starts<br>*Schaltspiele Verdichter* | - |  |
+| Soll Leistung<br>*power set* | Target output<br>*Soll-Leistung* | kW |  |
+| Solltemperatur<br>*setpoint* | Heat pump setpoint temperature<br>*Solltemperatur Wärmepumpe* | °C |  |
+| Stellung Umschaltventil<br>*change valve* | Diverter valve position<br>*Stellung Umschaltventil* | - |  |
+| Sättigungstemperatur EVI<br>*SATURAT TEMP* | EVI saturation temperature<br>*Sättigungstemperatur EVI* | °C |  |
+| Verdichter<br>*compressor* | Compressor speed<br>*Drehzahl Verdichter* | rpm |  |
+| Version WWP-EC WBB<br>*version WWP-EC WBB* | WWP-EC WBB version<br>*Version WWP-EC WBB* | - | diagnostic |
+| Version WWP-SG | WWP-SG version<br>*Version WWP-SG* | - | diagnostic |
+| Volumenstrom<br>*volume flow* | Flow rate<br>*Volumenstrom* | m³/h |  |
+| Wärmetauscher AG Austrit<br>*OUTLET TEMP* | Outdoor unit heat exchanger outlet<br>*Wärmetauscher Außengerät Austritt* | °C |  |
+| Öffnungsgrad EVI<br>*DEG OP EVI* | EVI valve opening<br>*Öffnungsgrad EVI* | % |  |
+| Öffnungsgrad EXV Heizen<br>*DEG OP EXV H* | EXV opening heating<br>*Öffnungsgrad EXV Heizen* | % |  |
+| Öffnungsgrad EXV Kühlen<br>*DEGOPEXVCOOL* | EXV opening cooling<br>*Öffnungsgrad EXV Kühlen* | % |  |
+| Ölsumpftemperatur<br>*OIL SUMP T* | Oil sump temperature<br>*Ölsumpftemperatur* | °C |  |
+| Überhitzung EVI<br>*EXCESS H EVI* | Superheat EVI<br>*Überhitzung EVI* | K |  |
+| Überhitzung Heizen<br>*EXCESS HEAT* | Superheat heating<br>*Überhitzung Heizen* | K |  |
+| Überhitzung Verdichter<br>*EXCESS H COM* | Superheat compressor<br>*Überhitzung Verdichter* | K |  |
+
+### Info › Statistik
+
+| Title on the page | Entity | Unit | Type, values, notes |
+|---|---|---|---|
+| JAZ Jahr<br>*COP YEAR* | Annual performance factor<br>*Jahresarbeitszahl* | - |  |
+| JAZ gesamt<br>*JAZ* | Total performance factor<br>*Arbeitszahl gesamt* | - |  |
+| elektrische Energie Jahr<br>*ELECTRICAL ENERGY YEAR* | Electr. energy year<br>*Elektr. Energie Jahr* | kWh |  |
+| elektrische Energie Monat<br>*ELECTRICAL ENERGY MONTH* | Electr. energy month<br>*Elektr. Energie Monat* | kWh |  |
+| elektrische Energie Tag<br>*ELECTRICAL ENERGY DAY* | Electr. energy today<br>*Elektr. Energie heute* | kWh |  |
+| th. Energie Heizen Jahr<br>*heat consuption year* | Heating energy year<br>*Heizen Energie Jahr* | kWh |  |
+| th. Energie Heizen Monat<br>*heat consuption month* | Heating energy month<br>*Heizen Energie Monat* | kWh |  |
+| th. Energie Heizen Tag<br>*heat consuption day* | Heating energy today<br>*Heizen Energie heute* | kWh |  |
+| th. Energie WW Jahr<br>*hot water consuption year* | Hot water energy year<br>*Warmwasser Energie Jahr* | kWh |  |
+| th. Energie WW Monat<br>*hot water consuption mont* | Hot water energy month<br>*Warmwasser Energie Monat* | kWh |  |
+| th. Energie WW Tag<br>*hot water consuption day* | Hot water energy today<br>*Warmwasser Energie heute* | kWh |  |
+| th. Energie gesamt Jahr<br>*consuption year* | Total energy year<br>*Gesamt Energie Jahr* | kWh |  |
+| th. Energie gesamt Monat<br>*consuption months* | Total energy month<br>*Gesamt Energie Monat* | kWh |  |
+| th. Energie gesamt Tag<br>*consuption day* | Total energy today<br>*Gesamt Energie heute* | kWh |  |
+
+### Wärmepumpe › Heizen
+
+| Title on the page | Entity | Unit | Type, values, notes |
+|---|---|---|---|
+| Leistungsbegrenzung<br>*output limit* | Heating power limit<br>*Leistungsbegrenzung Heizen* | % | number; 10 to 100, step 1; configuration |
+| Schaltdifferenz<br>*switching difference* | Heating switching difference<br>*Schaltdifferenz Heizen* | K | diagnostic |
+
+### About the polling and the settings written
+
+| Entity | Unit | Type, values, notes |
+|---|---|---|
+| Answer time<br>*Antwortzeit* | s | diagnostic |
+| Failed reads<br>*Fehlgeschlagene Abrufe* | - | diagnostic |
+| Incomplete pages<br>*Unvollständige Seiten* | - | diagnostic |
+| Logins<br>*Anmeldungen* | - | diagnostic |
+| Requests<br>*Anfragen* | - | diagnostic |
+| Settings written (today)<br>*Geschriebene Einstellungen (heute)* | - | diagnostic |
+| Settings written (total)<br>*Geschriebene Einstellungen (gesamt)* | - | diagnostic |
