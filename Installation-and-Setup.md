@@ -51,8 +51,8 @@ heat pump. Add one entry per heat pump.
 
 Prefix and device postfix are part of every entity's unique ID and cannot be
 changed afterwards: a change would orphan the recorded history of every
-entity and start the EEPROM write counters over. To change them, remove the
-entry and add it again.
+entity. To change them, remove the entry and add it again; that also starts
+the EEPROM write counters over.
 
 ## Reconfigure
 

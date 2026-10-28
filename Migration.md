@@ -121,11 +121,15 @@ The recorder raises a notice once per sensor whose statistics changed; open
 - **A counter reading 0x8000 or 0xFFFF, a percentage from 101 up, and a
   performance factor below 5 kWh of electricity** read unknown (see
   [How Data Updates](How-Data-Updates#special-values)).
-- **The write counters are kept with the entry**, no longer in their sensors;
-  the counts the sensors held are taken over once.
+- **The write counters are kept with the entry**, no longer in their sensors.
+  2.1.0 took over the counts the sensors held, but the way it read them fails
+  on Home Assistant 2026.11; updating straight to 2.1.1 or later, they start
+  over at 0.
 
 **From a 2.1 beta with the web interface (2.1.0b1 to 2.1.0b3)**
 
+- **From 2.1.0b1 or 2.1.0b2 straight to 2.1.1 or later**, the write counters
+  start over at 0, as they do coming from 2.0.2.
 - **The heating power limit of the web interface** was a sensor until 2.1.0b2
   and is a number now. The entry removes the sensor from the registry when it
   loads; automations that read `sensor.…heating_power_limit` move to the
