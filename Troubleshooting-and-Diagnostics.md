@@ -22,12 +22,17 @@ answer; the entities come back with the next good poll.
 
 | What you see | Where it is logged |
 |---|---|
-| The entities go unavailable | One error |
-| They come back | Info level, which Home Assistant's default log level hides |
+| The entities go unavailable because the heat pump does not answer | Info level |
+| The entities go unavailable because it answers wrongly, a read hangs past its limit, or the integration failed | One error |
+| They come back | Info level |
 | Shorter drop-outs, which keep the last values | Debug log only |
 | A register range the controller stops serving, and its return | Info level |
 | A web interface page whose values go unavailable, and their return | Info level |
-| Web interface polling paused | One error |
+| Web interface polling paused | Info level, beside the repair notice |
+
+Home Assistant's default log level hides every info line here, the going and
+the coming back alike; set the integration's log level to info, or enable
+debug logging, to see them.
 
 
 ## Some entities stay unavailable
@@ -76,8 +81,9 @@ postfix, map file). They need the entry to be loaded. A web interface
 entry's diagnostics leave out the user, the password, the page addresses and
 the heat pump's title.
 
-**What the log holds:** it is not cleaned the same way. A connection error
-names the heat pump's address, and a map that fails to load names its path.
+**What the log holds:** it is not cleaned the same way. With debug logging a
+connection error names the heat pump's address, and a map that fails to load
+names its path.
 Replace IP addresses and host names, your user name in paths and any names of
 people or rooms before you attach it to a public issue. For the web interface
 the log lists every request with its answer and how long it took, page

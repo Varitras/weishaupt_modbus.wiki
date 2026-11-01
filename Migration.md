@@ -22,8 +22,11 @@ during setup, Home Assistant retries.
 
 - The entities, their unique IDs and history - except the web-interface
   entities of 1.x, which the migration removes together with the stored
-  web-interface login, and except where the recorder notices below say
-  otherwise.
+  web-interface login (their empty devices go too since 2.1.2, also from an
+  entry migrated before), and except where the
+  recorder notices below say otherwise. Coming from the upstream 2.0
+  pre-release, the migration also removes its web-interface login and the
+  heat pump's MAC address from the entry (since 2.1.2).
 - The entity IDs you chose. One exception: an ID of the three relabelled
   second-heat-source counters that ends in the old label, such as
   `..._switching_cycles_e_heating_2`, takes the new label - also when you

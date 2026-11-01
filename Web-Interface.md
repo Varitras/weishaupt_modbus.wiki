@@ -233,7 +233,7 @@ be added. The integration needs the controller's menu and value titles, and
   controller keeps failing up to about three quarters of an hour.
 - The file it writes holds the titles, and the values of the three pages the
   integration reads; the tool adds no address, credentials or page address,
-  and the file lands in the folder the tool ran in (`tools` for the batch
-  file). The values are what those pages show: check the file for a
+  and the file lands in the current folder (`tools` when the batch file is
+  double-clicked). The values are what those pages show: check the file for a
   serial number, an access code or a network address before you attach it to
   the issue.
