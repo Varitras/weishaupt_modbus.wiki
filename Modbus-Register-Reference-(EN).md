@@ -131,8 +131,22 @@ HC2–4: same registers with offset **+100 / +200 / +300** (data-point list). HC
 | `43109` | Flow rate cooling | 3 | R | Flow rate | ÷100 → m³/h |
 | `43110` | Flow rate DHW | 3 | R | Flow rate | ÷100 → m³/h |
 
-> ⚠️ The manufacturer docs (2022) list **43101 twice** (Configuration *and* Quiet mode) — a typo. Real assignment as above (live-verified: 43104–43107 = pump power %, 43108–43110 = flow rate).
+> ⚠️ The table above is a WBB's, live-verified (43104–43107 = pump powers, 43108–43110 = flow rates). The manufacturer docs (2022) list **43101 twice** (Configuration *and* Quiet mode) and end the block at 43109, one register shorter.
 >
+> ⚠️ **Shorter block on a WSB 8** (`WWP-CPU COM V5.2`): 43110 is refused, and the pump powers sit one register lower, as in the manufacturer docs. The integration reads the WBB's layout, so on such a controller these sensors show the wrong value, for example 253 % as the defrost pump power. Display and web interface confirm heating, cooling and DHW; defrost and the flow rates are from the docs only, and which models have this layout is not known.
+
+| Register | WBB (table above) | Manufacturer docs 2022, seen on a WSB 8 |
+|---|---|---|
+| `43102` | Quiet mode | Pump start mode or Quiet mode (the docs disagree) |
+| `43103` | Pump start mode | Pump power heating |
+| `43104` | Pump power heating | Pump power cooling |
+| `43105` | Pump power cooling | Pump power DHW |
+| `43106` | Pump power DHW | Pump power defrost |
+| `43107` | Pump power defrost | Flow rate heating |
+| `43108` | Flow rate heating | Flow rate cooling |
+| `43109` | Flow rate cooling | Flow rate DHW |
+| `43110` | Flow rate DHW | not there (Illegal Data Address) |
+
 > ℹ️ 43102–43110 are holding registers, but the `weishaupt_modbus` integration exposes them **read-only** (`NUMBER_RO`).
 
 ---

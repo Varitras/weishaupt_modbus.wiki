@@ -131,8 +131,22 @@ HK2–4: gleiche Register mit Offset **+100 / +200 / +300** (Datenpunktliste). H
 | `43109` | Volumenstrom Kühlen | 3 | R | Volumenstrom | ÷100 → m³/h |
 | `43110` | Volumenstrom Warmwasser | 3 | R | Volumenstrom | ÷100 → m³/h |
 
-> ⚠️ Die Hersteller-Doku (2022) listet **43101 doppelt** (Konfiguration *und* Ruhemodus) — Tippfehler. Reale Belegung wie oben (live verifiziert: 43104–43107 = Pumpenleistung %, 43108–43110 = Volumenstrom).
+> ⚠️ Die Tabelle oben ist die einer WBB, live verifiziert (43104–43107 = Pumpenleistungen, 43108–43110 = Volumenströme). Die Hersteller-Doku (2022) listet **43101 doppelt** (Konfiguration *und* Ruhemodus) und endet bei 43109, ein Register kürzer.
 >
+> ⚠️ **Kürzerer Block auf einer WSB 8** (`WWP-CPU COM V5.2`): 43110 wird abgelehnt, und die Pumpenleistungen liegen wie in der Hersteller-Doku ein Register tiefer. Die Integration liest die Belegung der WBB, auf so einem Regler zeigen diese Sensoren also falsche Werte, zum Beispiel 253 % als Pumpenleistung Abtaubetrieb. Display und Webinterface bestätigen Heizen, Kühlen und Warmwasser; Abtauen und Volumenströme stammen nur aus der Doku, und welche Modelle diese Belegung haben, ist nicht bekannt.
+
+| Register | WBB (Tabelle oben) | Hersteller-Doku 2022, gesehen auf einer WSB 8 |
+|---|---|---|
+| `43102` | Ruhemodus | Pumpe Einschaltart oder Ruhemodus (die Doku widerspricht sich) |
+| `43103` | Pumpe Einschaltart | Pumpe Leistung Heizen |
+| `43104` | Pumpe Leistung Heizen | Pumpe Leistung Kühlen |
+| `43105` | Pumpe Leistung Kühlen | Pumpe Leistung Warmwasser |
+| `43106` | Pumpe Leistung Warmwasser | Pumpe Leistung Abtaubetrieb |
+| `43107` | Pumpe Leistung Abtaubetrieb | Volumenstrom Heizen |
+| `43108` | Volumenstrom Heizen | Volumenstrom Kühlen |
+| `43109` | Volumenstrom Kühlen | Volumenstrom Warmwasser |
+| `43110` | Volumenstrom Warmwasser | nicht vorhanden (Illegal Data Address) |
+
 > ℹ️ 43102–43110 sind Holding-Register, werden von der Integration aber **read-only** ausgegeben (`NUMBER_RO`).
 
 ---
