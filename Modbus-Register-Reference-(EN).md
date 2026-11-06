@@ -133,7 +133,7 @@ HC2–4: same registers with offset **+100 / +200 / +300** (data-point list). HC
 
 > ⚠️ The table above is a WBB's, live-verified (43104–43107 = pump powers, 43108–43110 = flow rates). The manufacturer docs (2022) list **43101 twice** (Configuration *and* Quiet mode) and end the block at 43109, one register shorter.
 >
-> ⚠️ **Shorter block on a WSB 8** (`WWP-CPU COM V5.2`): 43110 is refused, and the pump powers sit one register lower, as in the manufacturer docs. The integration reads the WBB's layout, so on such a controller these sensors show the wrong value, for example 253 % as the defrost pump power. Display and web interface confirm heating, cooling and DHW; defrost and the flow rates are from the docs only, and which models have this layout is not known.
+> ⚠️ **Shorter block on a WSB 8** (`WWP-CPU COM V5.2`): 43110 is refused, and the pump powers sit one register lower, as in the manufacturer docs. This integration reads the block as a whole, so on such a controller all of 43101–43110 should go unavailable; older versions read each register and showed the wrong value, for example 253 % as the defrost pump power. Display and web interface confirm heating, cooling and DHW; defrost and the flow rates are from the docs only, and which models have this layout is not known.
 
 | Register | WBB (table above) | Manufacturer docs 2022, seen on a WSB 8 |
 |---|---|---|
