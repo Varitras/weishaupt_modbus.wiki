@@ -133,7 +133,7 @@ HK2–4: gleiche Register mit Offset **+100 / +200 / +300** (Datenpunktliste). H
 
 > ⚠️ Die Tabelle oben ist die einer WBB, live verifiziert (43104–43107 = Pumpenleistungen, 43108–43110 = Volumenströme). Die Hersteller-Doku (2022) listet **43101 doppelt** (Konfiguration *und* Ruhemodus) und endet bei 43109, ein Register kürzer.
 >
-> ⚠️ **Kürzerer Block auf einer WSB 8** (`WWP-CPU COM V5.2`): 43110 wird abgelehnt, und die Pumpenleistungen liegen wie in der Hersteller-Doku ein Register tiefer. Diese Integration liest den Block als Ganzes, auf so einem Regler sollten also alle Register 43101–43110 unavailable werden; ältere Versionen lasen jedes Register einzeln und zeigten falsche Werte, zum Beispiel 253 % als Pumpenleistung Abtaubetrieb. Display und Webinterface bestätigen Heizen, Kühlen und Warmwasser; Abtauen und Volumenströme stammen nur aus der Doku, und welche Modelle diese Belegung haben, ist nicht bekannt.
+> ⚠️ **Kürzerer Block auf einer WSB 8** (`WWP-CPU COM V5.2`): 43110 wird abgelehnt, und die Pumpenleistungen liegen wie in der Hersteller-Doku ein Register tiefer. Diese Integration liest den Block als Ganzes, auf so einem Regler sollten also alle Register 43101–43110 unavailable werden; ältere Versionen lasen jedes Register einzeln und zeigten falsche Werte, zum Beispiel 253 % als Pumpenleistung Abtaubetrieb. Display und Webinterface passen dort zu Heizen, Kühlen und Warmwasser, wobei zwei gleiche Werte die Rollen der Doku überlassen; Abtauen und Volumenströme stammen nur aus der Doku, und welche Modelle diese Belegung haben, ist nicht bekannt.
 
 | Register | WBB (Tabelle oben) | Hersteller-Doku 2022, gesehen auf einer WSB 8 |
 |---|---|---|

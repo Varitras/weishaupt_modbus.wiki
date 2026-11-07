@@ -39,6 +39,14 @@ again.
    English; with another language the dialog names the menu entries it could
    not find and asks about the language.
 
+The integration knows the pages of a WBB and of an Evoblock, and tells them
+apart by the version row of Info › Wärmepumpe. An Evoblock lacks the EVI rows,
+the valve openings and some other refrigerant rows of a WBB, shows the
+compressor in Hz and adds the power output, the water pressure and its own
+version row. It is known from two captures of a WEB 13/20, at a standstill and
+running, with its titles in German: set to English it is not supported yet, and
+writing the power limit has not been tried on it.
+
 Another model may show other values on its pages (forum screenshots of a
 WSB6 do); the dialog then says the controller is not supported yet.
 In either case - a language that
@@ -62,7 +70,7 @@ interface entry: the list offers only heat pumps that have none yet.
   none of its titles counts as served half. Values shown empty or twice, and
   a menu entry shown twice, are searched once more as well and then named,
   with a request to try again.
-- A page that lacks a title the sensors read, or shows a value in a unit
+- A page that lacks a title the sensors need, or shows a value in a unit
   they do not know, is named in the dialog with those titles: that
   controller is not supported yet.
 
@@ -89,11 +97,17 @@ start. The web interface keeps working without it.
 
 ## What it reads
 
-46 sensors with the pump's values, the heating power limit as a number, five
-sensors about the polling itself and two counting the settings written, on a
-device of their own, *WH Web interface* (with the heat pump's postfix).
-Every one of them, with its page and title, is listed under
-[Entities](Entities#web-interface).
+On a WBB, 46 sensors with the pump's values, on an Evoblock 39, and on both
+the heating power limit as a number, five sensors about the polling itself and
+two counting the settings written, on a device of their own, *WH Web interface*
+(with the heat pump's postfix). The list below and the one under
+[Entities](Entities#web-interface), with each page and title, are a WBB's.
+An Evoblock has no intermediate pressure, one superheat value, no valve
+openings and fewer refrigerant temperatures, its compressor frequency in place
+of the speed, the version of its WEB CPU in place of the WWP-EC one, and the
+power output and the water pressure besides. On both, the dynamic switching
+difference reads unknown while the setting of that name is off: a WBB then left
+the row out, and the Evoblock's manual says it does too.
 
 - **Readings**: setpoint temperature, dynamic switching difference, pump M1
   speed, flow rate, diverter valve position, target and actual output, eight

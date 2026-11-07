@@ -24,7 +24,8 @@ were built from.
   read unavailable; only a refused system range (30001-30006) counts as a
   connection failure.
 - **Web interface** entities exist only with a web interface entry (see
-  [[Web Interface]]).
+  [[Web Interface]]). They are listed as a WBB has them; the same page says
+  what differs on an Evoblock.
 
 Entities marked *disabled by default* are created but disabled; enable them
 on the device page under the disabled entities. Two such registers

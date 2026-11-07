@@ -17,8 +17,9 @@ entity IDs that stay as you set them (see the repository README).
 - Weishaupt heat pumps whose controller offers *Modbus TCP* in its own
   settings menu (see [[Installation and Setup]]).
 - Developed and checked on a **WBB** with one heating circuit.
-  Power maps ship for models of the WAB, WBB, WSB and WWP LS series; a model
-  without one works too, only the estimated heat output depends on the map and
+  Power maps ship for models of the WAB, WBB, WEB (Evoblock), WSB and WWP LS
+  series; a model without one works too, only the estimated heat output depends
+  on the map and
   is off with another model's map until you add your own (see
   [[How Data Updates]]).
 - It has not been tested with heat pumps that use the **separate Weishaupt
@@ -26,7 +27,8 @@ entity IDs that stay as you set them (see the repository README).
   [Weishaupt_CanApiJson](https://github.com/BorgNumberOne/Weishaupt_CanApiJson/)
   may be what you are looking for.
 - The **web interface** is read only with its language set to Auto, German or
-  English, and its values are those of a WBB.
+  English, and its values are those of a WBB; an Evoblock is read with its
+  titles in German.
 
 Requires **Home Assistant 2026.9.0** or newer.
 

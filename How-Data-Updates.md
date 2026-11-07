@@ -107,6 +107,7 @@ The integration ships these grids:
 - `weishaupt_wbb12_kennfeld.json`
 - `weishaupt_wbb20_kennfeld.json`
 - `weishaupt_wbb_kennfeld.json`
+- `weishaupt_web13_kennfeld.json`
 - `weishaupt_wsb12_kennfeld.json`
 - `weishaupt_wsb15_armd_kennfeld.json`
 - `weishaupt_wsb6_kennfeld.json`
