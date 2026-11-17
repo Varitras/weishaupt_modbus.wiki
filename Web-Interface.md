@@ -45,7 +45,9 @@ the valve openings and some other refrigerant rows of a WBB, shows the
 compressor in Hz and adds the power output, the water pressure and its own
 version row. It is known from two captures of a WEB 13/20, at a standstill and
 running, with its titles in German: set to English it is not supported yet, and
-writing the power limit has not been tried on it.
+writing the power limit has not been tried on it. Where its Info menu lists
+them, an Evoblock entry also reads a heating circuit's page and the 2nd heat
+generator's (*2. WEZ*), see [What it reads](#what-it-reads).
 
 Another model may show other values on its pages (forum screenshots of a
 WSB6 do); the dialog then says the controller is not supported yet.
@@ -92,12 +94,15 @@ start. The web interface keeps working without it.
 | Interval of the heat pump page | 5 min | 1 - 60 min | How often *Info › Wärmepumpe* is read |
 | Interval of the statistics | 15 min | 1 - 60 min | How often *Info › Statistik* is read |
 | Interval of the heating settings | 15 min | 1 - 60 min | How often *Wärmepumpe › Heizen* is read |
+| Interval of the heating circuit page | 15 min | 1 - 60 min | How often *Info › Heizkreis n* is read; only where the entry reads it |
+| Interval of the 2nd heat source page | 15 min | 1 - 60 min | How often *Info › 2. WEZ* is read; only where the entry reads it |
 | Settings written per day | 10 | 0 - 100 000 (0 = no limit) | How many settings it may write a day |
 
 
 ## What it reads
 
-On a WBB, 46 sensors with the pump's values, on an Evoblock 39, and on both
+On a WBB, 46 sensors with the pump's values, on an Evoblock 39 (43 with the
+two pages below), and on both
 the heating power limit as a number, five sensors about the polling itself and
 two counting the settings written, on a device of their own, *WH Web interface*
 (with the heat pump's postfix). The list below and the one under
@@ -108,6 +113,15 @@ of the speed, the version of its WEB CPU in place of the WWP-EC one, and the
 power output and the water pressure besides. On both, the dynamic switching
 difference reads unknown while the setting of that name is off: a WBB then left
 the row out, and the Evoblock's manual says it does too.
+
+Where an Evoblock's Info menu lists them, its entry reads two more pages,
+four sensors in all: the lowest-numbered heating circuit's page for the
+outdoor temperature averaged for the heating curve (*AT Mittelwert*, *AT
+Langzeitwert*; one Evoblock showed them alike on every circuit), and *2. WEZ*
+for the switching cycles of each heating rod stage (*Schaltspiele E1*, *E2*). Modbus carries
+neither. The dialog keeps such a page only when it reads it whole; an entry
+added before 2.1.2b3 reads them after *Reconfigure*. A WBB lists these pages
+too, but their rows have not been seen there, so a WBB entry does not read them.
 
 - **Readings**: setpoint temperature, dynamic switching difference, pump M1
   speed, flow rate, diverter valve position, target and actual output, eight
