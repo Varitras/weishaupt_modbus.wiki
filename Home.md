@@ -6,7 +6,9 @@ Modbus TCP: temperatures, operating states, error codes, energy statistics and
 an estimated heat output, plus the setpoints and operating modes the
 controller lets you write. An experimental second entry reads the
 controller's local web interface for values Modbus does not carry or carries
-only coarsely, and can set the heating power limit.
+only coarsely, and can set the heating power limit, an Evoblock's minimum
+flow temperature of each circuit and, once switched on, the hot water
+modulation.
 
 It is a fork of [OStrama/weishaupt_modbus](https://github.com/OStrama/weishaupt_modbus)
 that goes its own way: Modbus first, one shared connection to the controller,
@@ -39,7 +41,7 @@ Requires **Home Assistant 2026.9.0** or newer.
 | [[Installation and Setup]] | Prerequisites at the heat pump, installation, setup parameters, reconfigure, options, removal |
 | [[Entities]] | Every entity with its register or web-interface title, unit and range |
 | [[How Data Updates]] | Polling, writes and the EEPROM, the power map, known limits of the values |
-| [[Web Interface]] | The experimental web-interface entry: switching it on, adding it, what it reads, the heating power limit, how gently it asks |
+| [[Web Interface]] | The experimental web-interface entry: switching it on, adding it, what it reads, the settings it sets, how gently it asks |
 | [[Troubleshooting and Diagnostics]] | Error messages, repair notices, debug log and diagnostics, untested models |
 | [[Migration]] | Upgrading from 1.x and from earlier 2.x releases |
 | [Modbus Register Reference (EN)](Modbus-Register-Reference-(EN)) | Every register of the controller, its format and special values ([Deutsch](Modbus-Registerreferenz-(DE))) |

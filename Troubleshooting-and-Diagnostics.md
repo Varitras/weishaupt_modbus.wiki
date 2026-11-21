@@ -61,6 +61,8 @@ refused but ignored by the controller (see [How Data Updates](How-Data-Updates#w
 | Heating circuit N not read | The controller has circuit N set up, this entry does not read it | When the entry, at a later load, reads it or the controller no longer has it; ignored, it stays ignored |
 | Heating circuit N switched off at the heat pump | This entry reads circuit N, the controller reports it switched off | When the two match at a later load |
 | Web interface polling paused | A page failed three times in a row; the notice names the page and why (see [Web Interface](Web-Interface#how-gently-it-asks)) | By itself when the page comes whole again, or at once when the entry is reloaded |
+| Web interface page not found again | The controller gave its pages new addresses, and polling paused at one the integration could not find again (see [Web Interface](Web-Interface#how-gently-it-asks)) | Like the pause: by itself or at a reload; *Reconfigure* of the web interface entry searches every page anew, so that it does not come back |
+| Web interface pages left out | Pages that could not be told apart, such as two at one address, were left out; the notice names them, and it stays after a restart | After *Reconfigure* of the web interface entry |
 
 The heating circuits are compared each time the entry loads (see
 [Installation and Setup](Installation-and-Setup#heating-circuits-your-choice-against-the-controllers)).

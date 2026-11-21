@@ -45,8 +45,8 @@ heat pump. Add one entry per heat pump.
 | Device postfix | empty | Tells several heat pumps apart. Leave it empty for a single pump; every further pump needs a postfix of its own, the dialog refuses an empty or reused one. The postfix is appended to device names and IDs. |
 | Operation map file | `weishaupt_wbb_kennfeld.json` | The power map of your model (see [How Data Updates](How-Data-Updates#the-power-map)). |
 | 2nd - 5th heating circuit | off | Adds the entities of the additional heating circuit. |
-| Name device prefix | off | Puts the prefix in front of the name of every register entity, e.g. `weishaupt_wbb_Outside temperature`, and of the web interface's values and its power limit. The write counters and the sensors about the web interface's polling keep their names. |
-| Name topic prefix | off | Puts the device's short name in front of the name of every register entity, e.g. `WP_` for the heat pump, `WW_` for hot water, and of the web interface's values and its power limit. |
+| Name device prefix | off | Puts the prefix in front of the name of every register entity, e.g. `weishaupt_wbb_Outside temperature`, and of the web interface's values and settings. The write counters and the sensors about the web interface's polling keep their names. |
+| Name topic prefix | off | Puts the device's short name in front of the name of every register entity, e.g. `WP_` for the heat pump, `WW_` for hot water, and of the web interface's values and settings. |
 
 
 Prefix and device postfix are part of every entity's unique ID and cannot be

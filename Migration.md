@@ -142,3 +142,18 @@ The recorder raises a notice once per sensor whose statistics changed; open
 - **The web interface pauses instead of stopping** after three failures in a
   row and resumes by itself; its repair notice is a warning now (see
   [Web Interface](Web-Interface#how-gently-it-asks)).
+
+**From 2.1.2b2 or earlier to 2.1.2b3**
+
+- **The input configurations H1.2 to H1.5** show each input's function, such
+  as *HK block*, instead of a number, and are named *Conf. Input*. Their
+  entity IDs stay. An automation, template or dashboard condition comparing
+  their state needs the new value: for 3, `io_konf_3` is now `io_konf_in_3`.
+  *Developer tools → States* shows the value each entity has now.
+- **The input configurations of SGR1, SGR2, DE1 and DE2** show the function
+  for 33 to 36 (2nd heat source, compressor lock, power limitation with and
+  without lock) instead of the number: for 36, `36` is now `io_konf_in_36`.
+  20 and 21, which a WBB's function lists do not offer, now show as numbers:
+  `io_konf_in_20` is now `20`, `io_konf_in_21` is now `21`.
+- **The web interface's new pages and the modulation switch** come to an
+  existing web interface entry after *Reconfigure*.

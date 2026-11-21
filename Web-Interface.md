@@ -5,8 +5,10 @@ shows values Modbus does not carry: the refrigerant circuit (pressures,
 temperatures, superheat, valve openings), compressor speed and counters,
 target and actual output, the flow rate, energy statistics to three decimals
 including the yearly totals, and the heating power limit. The
-integration reads them in a second entry beside the heat pump, and sets one of
-them, the heating power limit; nothing else is written.
+integration reads them in a second entry beside the heat pump. It sets three
+settings: the heating power limit, on an Evoblock each heating circuit's
+minimum flow temperature, and, once switched on, the hot water modulation.
+Nothing else is written.
 
 This part is experimental. The controller's web server is slow and now and
 then answers with an incomplete page: on the tested WBB about one first
@@ -45,9 +47,10 @@ the valve openings and some other refrigerant rows of a WBB, shows the
 compressor in Hz and adds the power output, the water pressure and its own
 version row. It is known from two captures of a WEB 13/20, at a standstill and
 running, with its titles in German: set to English it is not supported yet, and
-writing the power limit has not been tried on it. Where its Info menu lists
-them, an Evoblock entry also reads a heating circuit's page and the 2nd heat
-generator's (*2. WEZ*), see [What it reads](#what-it-reads).
+writing the power limit has not been tried on it. Where its menus list them,
+an Evoblock entry also reads a heating circuit's page and the 2nd heat
+generator's (*2. WEZ*) under Info, and the settings pages of its heating
+circuits and of the hot water, see [What it reads](#what-it-reads).
 
 Another model may show other values on its pages (forum screenshots of a
 WSB6 do); the dialog then says the controller is not supported yet.
@@ -75,6 +78,12 @@ interface entry: the list offers only heat pumps that have none yet.
 - A page that lacks a title the sensors need, or shows a value in a unit
   they do not know, is named in the dialog with those titles: that
   controller is not supported yet.
+- A page only some pumps show (a heating circuit's, the 2nd heat
+  generator's, the settings pages, the modulation) is kept only when it reads
+  whole. One that lacks a title, or comes half, or with a value the
+  integration reads blank or twice also when searched once more, is left out
+  instead of failing the
+  dialog; so are two heating circuits the controller links to one address.
 
 The entry takes the heat pump's address and follows it when the heat pump
 entry is reconfigured; when the heat pump entry is deleted, it stops.
@@ -96,16 +105,19 @@ start. The web interface keeps working without it.
 | Interval of the heating settings | 15 min | 1 - 60 min | How often *Wärmepumpe › Heizen* is read |
 | Interval of the heating circuit page | 15 min | 1 - 60 min | How often *Info › Heizkreis n* is read; only where the entry reads it |
 | Interval of the 2nd heat source page | 15 min | 1 - 60 min | How often *Info › 2. WEZ* is read; only where the entry reads it |
-| Settings written per day | 10 | 0 - 100 000 (0 = no limit) | How many settings it may write a day |
+| Interval of the settings pages | 15 min | 1 - 60 min | How often *Heizkreis n › Einstellungen* and *Warmwasser › Einstellungen* are read; only where the entry reads them |
+| Settings written per day | 10 | 0 - 100 000 (0 = no limit) | How many settings it may write a day, all three together |
+| Read and set the hot water modulation | off | on or off | Reads *Wärmepumpe › Modulation* once an hour and offers it as a choice to set; only where the entry found that page |
 
 
 ## What it reads
 
-On a WBB, 46 sensors with the pump's values, on an Evoblock 39 (43 with the
-two pages below), and on both
+On a WBB, 46 sensors with the pump's values, on an Evoblock 39 (more with the
+pages below), and on both
 the heating power limit as a number, five sensors about the polling itself and
 two counting the settings written, on a device of their own, *WH Web interface*
-(with the heat pump's postfix). The list below and the one under
+(with the heat pump's postfix). Once switched on, the hot water modulation
+joins them as a choice. The list below and the one under
 [Entities](Entities#web-interface), with each page and title, are a WBB's.
 An Evoblock has no intermediate pressure, one superheat value, no valve
 openings and fewer refrigerant temperatures, its compressor frequency in place
@@ -123,6 +135,33 @@ neither. The dialog keeps such a page only when it reads it whole; an entry
 added before 2.1.2b3 reads them after *Reconfigure*. A WBB lists these pages
 too, but their rows have not been seen there, so a WBB entry does not read them.
 
+An Evoblock's entry also reads the settings pages, searched one menu further
+down, where the menus list them:
+
+- *Heizkreis n › Einstellungen* for each heating circuit Info lists: the
+  minimum flow temperature as a number to set (see
+  [Setting values](#setting-values)), and three sensors: the maximum flow
+  temperature, the demand increase (*Anforderungsüberhöhung*) and the SG
+  Ready raise (*SG Ready Anhebung*). Modbus carries none of them.
+- *Warmwasser › Einstellungen*: one sensor, the hot water's system operating
+  mode (*Systembetriebsart*), which says whether the heating circuits run on
+  while the hot water loads (*Parallel*) or wait (*Vorrang*).
+
+So an Evoblock entry has 43 sensors with both Info pages, three more for each
+heating circuit's settings page and one more for the hot water's. These pages
+have been seen in German only, on circuits 2 and 3 of a WEB 13/20. They share
+one interval in the options. An entry added before 2.1.2b3 reads them after
+*Reconfigure*.
+
+On a WBB and an Evoblock, *Wärmepumpe › Modulation* sets the heat pump's
+output while the hot water loads: Automatik, or a fixed 50 to 100 % in steps
+of 5. The option *Read and set the hot water modulation* is off by default;
+switched on, it adds the choice *Hot water modulation* and reads the page
+once an hour, as it costs a page more. Adding the entry, *Reconfigure* and a
+new login check whether the controller offers the page, and the option is
+offered only where it does: an entry added before 2.1.2b3 shows it after
+*Reconfigure* once.
+
 - **Readings**: setpoint temperature, dynamic switching difference, pump M1
   speed, flow rate, diverter valve position, target and actual output, eight
   refrigerant circuit temperatures, low, intermediate and high pressure,
@@ -133,7 +172,9 @@ too, but their rows have not been seen there, so a WBB entry does not read them.
   overall.
 - **Diagnostic**: the heating switching difference, the two controller
   software versions and the outdoor unit variant.
-- **Setting**: the heating power limit, 10 to 100 %.
+- **Settings**: the heating power limit, 10 to 100 %; on an Evoblock each
+  circuit's minimum flow temperature; once switched on, the hot water
+  modulation.
 - **Settings written** (diagnostic): in total and today, carried over
   restarts and shown while the polling is paused.
 - **The polling itself** (diagnostic): the answer time, which is the slowest
@@ -146,40 +187,62 @@ too, but their rows have not been seen there, so a WBB entry does not read them.
   polling is paused.
 
 The *Name topic prefix* and *Name device prefix* options of the heat pump
-entry name the values and the power limit like their Modbus siblings, with
-`WP_` or `ST_` and the prefix in front; the sensors about the polling and the
-settings written keep their names.
+entry name the values and the settings like their Modbus siblings, with the
+short name of the matching pump device, such as `WP_` or `ST_`, and the prefix
+in front; the sensors about the polling and the settings written keep their
+names.
 
 **How a value is read.** A value counts only in the unit the page shows for
-it; anything else reads unknown. The page shows an idle power or speed as
-`Aus` (in English an idle power as `off`), which reads 0 there and unknown on
+it; anything else reads unknown. The page shows an idle power or speed, and
+an SG Ready raise set to none, as `Aus` (in English an idle power as `off`),
+which reads 0 there and unknown on
 any other number; a text value keeps the word. It shows the setpoint
 temperature as `--` while nothing is demanded, which reads 0 °C like the
 Modbus setpoints, in the statistics too, but without a `demand` attribute;
 any other `--` reads unknown.
 
-## Setting the heating power limit
+## Setting values
 
-The number *Heating power limit* sets *Wärmepumpe › Heizen ›
-Leistungsbegrenzung* (*heat pump › heating › output limit* in English) at the
-controller, 10 to 100 % in steps of one.
+Three settings can be set at the controller. Nothing else is ever written
+through the web interface.
 
-- A change waits 5 seconds for further changes, so a few clicks on the arrows
-  make one write, of the last value. A change made while a write runs is
-  written after it.
-- The write reads the heating page and the limit's own page fresh, sends the
-  form once and reads the heating page back. A value the controller already
-  shows is not written.
-- The number shows a value only once the controller shows it, and unknown
-  while the heating page has no reading or polling is paused. It stays
+- The number *Heating power limit* sets *Wärmepumpe › Heizen ›
+  Leistungsbegrenzung* (*heat pump › heating › output limit* in English),
+  10 to 100 % in steps of one.
+- On an Evoblock, the number *Heating circuit n minimum temperature* sets
+  *Heizkreis n › Einstellungen › Minimaltemperatur*, the circuit's minimum
+  flow temperature: from 10 °C up to the circuit's maximum flow temperature,
+  in steps of 0.5 °C. Until a reading shows that maximum, the number goes up
+  to 70 °C.
+- Once switched on in the options, the choice *Hot water modulation* sets
+  *Wärmepumpe › Modulation*: Automatic, or 50 to 100 % in steps of 5.
+
+For all three:
+
+- A change waits 5 seconds for further changes, so several changes in quick
+  succession make one write, of the last value; each setting waits on its
+  own. A change made while a write runs is written after it.
+- The write reads the setting's page and its form fresh, sends the form once
+  and reads the page back. It sends nothing when the form does not match the
+  value shown or does not offer the new value. The modulation's page is its
+  own form: only that form counts, before the save and after it, and another
+  one served in its place is neither read nor sent. A value the controller
+  already shows is not written. Neither is a setting whose row on the page
+  shares its link with another row: which of the two the form would save
+  cannot be told.
+- A value off the steps (a power limit that is no whole percent, a minimum
+  temperature off the half degrees) is refused before anything is sent.
+- The number or choice shows a value only once the controller shows it, and
+  unknown while its page has no reading or polling is paused. It stays
   available, so a value can be set without a reading. A refused or failed
-  write says why: the daily limit reached, polling paused, a form that does
-  not match the value shown, or a save the controller did not confirm.
+  write says why: the daily limit reached, polling paused, the login refused,
+  the entry reloading after pages were left out, a form that could not be
+  read or does not match, a save the controller did not confirm, or another
+  value read back.
 - The save is never repeated. When its outcome is unclear, the next reading
   shows what the controller holds.
-- Each write is treated like an EEPROM write: the options limit the settings
-  written to 10 a day by default. Nothing else is ever written through the
-  web interface.
+- Each write is treated like an EEPROM write: the three settings share the
+  daily limit in the options, 10 settings written a day by default.
 
 ## How gently it asks
 
@@ -187,14 +250,15 @@ controller, 10 to 100 % in steps of one.
   seconds. The gap holds between everything that asks one heat pump's web
   interface, a dialog's visit and the running entry included. While
   *Reconfigure* or a new login checks the web interface, the entry's polling
-  rounds start no page of their own; a power limit you set still goes out.
+  rounds start no page of their own; a setting you set still goes out.
 - **Never at the same moment as a Modbus request** from this integration to
   the same heat pump (see [How Data Updates](How-Data-Updates#polling)).
 - **It stays logged in.** It logs in again when the controller has dropped the
   session, renews the session once a day, and logs out when the entry is
   unloaded or Home Assistant stops.
-- **The first round**, a login and the three pages, takes at least 20
-  seconds, five requests 5 seconds apart; on the project's WBB it
+- **The first round**, a login and the three main pages, takes at least 20
+  seconds, five requests 5 seconds apart, and each further page the entry
+  reads adds at least 5 seconds; on the project's WBB it
   took 25 to 50 seconds, longer when a page had to be asked for again.
   It runs after the entry has started, so Home Assistant's
   start does not wait for it; the sensors show unavailable until it is done.
@@ -203,7 +267,7 @@ controller, 10 to 100 % in steps of one.
   after the login, nothing more is asked in that round, and no page before
   the shortest page interval has passed: not by an update requested by hand,
   and not after a write. A write that meets one of these gives the same rest.
-  A power limit you set during the rest still goes out.
+  A setting you set during the rest still goes out.
 - **Failures in a row.** A page that fails keeps its values once; the second
   failure in a row makes them unavailable; the third pauses polling and
   raises a repair notice. A failed page is asked for again only after its own
@@ -216,10 +280,30 @@ controller, 10 to 100 % in steps of one.
   goes by itself; the other pages show values again once they are read anew.
   Reloading the entry resumes at once. An error in the integration itself
   counts as a failure too.
+- **New page addresses.** The controller may give its menus new codes; a
+  page's old address then brings the overview instead. The integration
+  searches its pages again from that overview by itself, at most once per
+  update round, and keeps the new addresses. A page it does not find again
+  fails like any other; should that pause polling, the repair notice asks for
+  *Reconfigure*, which searches every page anew.
+- **Pages it cannot tell apart.** A page not found again whose old address
+  another page now has is left out, and so is the modulation when it is not
+  found again: its form's fields cannot tell which setting owns an address
+  the controller gave to another. Switched off, the modulation goes without
+  a reload or a notice, and switching it on needs *Reconfigure*. Otherwise
+  the entry reloads
+  without them and writes nothing until it has, and a repair notice names
+  them and asks for *Reconfigure*; the other pages and Modbus go on. Pages
+  stored at one address are left out the same way when the entry starts; if
+  a page the entry must read is among them, the entry does not start until
+  *Reconfigure*.
+  A circuit's settings page counts only under that circuit's own main menu,
+  as the page shows it: the settings of every circuit show the same rows,
+  and nothing is read or set from a page under another circuit's menu.
 - **A refused login** stops polling at once and asks for the login again. Any
   other failed login, such as the controller reporting its database out of
   reach, counts like a failed page.
-- **A write** of the heating power limit asks nothing of a round between its
+- **A write** of a setting asks nothing of a round between its
   reads, its save and its read-back; a round waits for it. Its reads count in
   the polling counts like a round's, but its failures do not pause polling.
 
@@ -256,12 +340,22 @@ be added. The integration needs the controller's menu and value titles, and
   time programs are never offered on the controller the tool was built for. On
   another one it knows them by their codes only, so check each title before
   you confirm a pick.
+- Then it opens up to seven pages the integration reads on some pumps only:
+  the first heating circuit's and the 2nd heat generator's pages under Info,
+  the first circuit's and the hot water's menus and settings pages, and
+  *Wärmepumpe › Modulation*. It finds them by their German titles alone and
+  leaves out any it does not find, without asking: their menus list Reset too.
 - When the controller serves a page half or does not answer, it rests a minute
-  and goes on, ten times at most: a run takes about a minute, one the
-  controller keeps failing up to about three quarters of an hour.
-- The file it writes holds the titles, and the values of the three pages the
-  integration reads; the tool adds no address, credentials or page address,
+  and goes on, ten times at most: a run takes one to two minutes, one the
+  controller keeps failing up to about an hour.
+- The file it writes holds the titles, the values of the pages the
+  integration reads, the choices the modulation offers (not the one set), and
+  which of the seven pages it left out: not shown, or shown in a shape it
+  could not read. On those seven it
+  keeps a value only as a number with its unit and writes any other text,
+  such as a name given to a circuit, as `(text)`; one that does not fit
+  twice is left out. The tool adds no address, credentials or page address,
   and the file lands in the current folder (`tools` when the batch file is
   double-clicked). The values are what those pages show: check the file for a
-  serial number, an access code or a network address before you attach it to
-  the issue.
+  serial number, an access code, a network address or a name before you
+  attach it to the issue.

@@ -3,9 +3,11 @@
 Every entity the integration can create, with the register or web-interface
 value behind it. A heat pump entry with all five heating circuits switched on
 creates 214 entities, 22 of them per heating circuit; its web
-interface entry adds 54. The tables below are generated from a
+interface entry, on a WBB with the modulation switched off, adds 54. The tables below are generated from a
 full setup of the integration, so they match the code of the release they
-were built from.
+were built from. Switched on in its options, the modulation adds the choice
+*Hot water modulation* (*Wärmepumpe › Modulation*); an Evoblock's other
+values are listed under [Web Interface](Web-Interface#what-it-reads).
 
 ## Which entities your heat pump gets
 
@@ -210,10 +212,10 @@ Circuits 2 to 5 have the same entities on the devices *WH Heating circuit2* to *
 | 35108 | Input DE2<br>*Eingang DE2* | - |  |
 | 45101 | Conf. Input SGR1<br>*Konf. Eingang SGR1* | - | sensor (setting, read only); diagnostic |
 | 45102 | Conf. Input SGR2<br>*Konf. Eingang SGR2* | - | sensor (setting, read only); diagnostic |
-| 45103 | Conf. Output H1.2<br>*Konf. Ausgang H1.2* | - | sensor (setting, read only); diagnostic |
-| 45104 | Conf. Output H1.3<br>*Konf. Ausgang H1.3* | - | sensor (setting, read only); diagnostic |
-| 45105 | Conf. Output H1.4<br>*Konf. Ausgang H1.4* | - | sensor (setting, read only); diagnostic |
-| 45106 | Conf. Output H1.5<br>*Konf. Ausgang H1.5* | - | sensor (setting, read only); diagnostic |
+| 45103 | Conf. Input H1.2<br>*Konf. Eingang H1.2* | - | sensor (setting, read only); diagnostic |
+| 45104 | Conf. Input H1.3<br>*Konf. Eingang H1.3* | - | sensor (setting, read only); diagnostic |
+| 45105 | Conf. Input H1.4<br>*Konf. Eingang H1.4* | - | sensor (setting, read only); diagnostic |
+| 45106 | Conf. Input H1.5<br>*Konf. Eingang H1.5* | - | sensor (setting, read only); diagnostic |
 | 45107 | Conf. Input DE1<br>*Konf. Eingang DE1* | - | sensor (setting, read only); diagnostic |
 | 45108 | Conf. Input DE2<br>*Konf. Eingang DE2* | - | sensor (setting, read only); diagnostic |
 
