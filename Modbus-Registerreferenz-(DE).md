@@ -27,7 +27,7 @@ Konsolidiert aus der offiziellen Datenpunktliste **83807301** (1/2025-11), der H
 |---|---|---|
 | Temperatur | signed short | **−500…5000 = −50,0…500,0 °C (÷10)** |
 | Prozent / Feuchte | unsigned short | 0…100 % · `0xFFFF` (65535) = kein Wert |
-| Sollwert | signed short | −32768 = keine Sollwertanforderung aktiv · 1 = dito · 50…5000 = 5,0…500,0 °C (2025-Liste). Bei den schreibbaren Sollwerten mit „Aus" (41109–41112, 42105) ist `0x8000` ein setzbarer Zustand: das Reglermenü bietet *Aus* neben dem Wert an |
+| Sollwert | signed short | −32768 = keine Sollwertanforderung aktiv · 1 = dito · 50…5000 = 5,0…500,0 °C (2025-Liste). Bei den schreibbaren Sollwerten mit *Aus* (41109–41112, 42105, 44104) ist `0x8000` ein setzbarer Zustand: das Reglermenü bietet *Aus* neben dem Wert an |
 | Heizkennlinie | unsigned short | 0 = AUS · 5…150 = 0,05…1,50 (÷100) |
 | Volumenstrom | unsigned short | ÷100 → m³/h |
 | Energie | unsigned short | 0…65535 kWh (16 bit, läuft über!) |
@@ -165,7 +165,7 @@ HK2–4: gleiche Register mit Offset **+100 / +200 / +300** (Datenpunktliste). H
 | `44101` | W2-Konfiguration | 3 | R | Status | Konfig-Code · 255 = nicht vorhanden (live) |
 | `44102` | Konfiguration EP1 ⚠️ | 3 | R | Status | Konfig-Code (live 5); in Doku nicht gelistet |
 | `44103` | Konfiguration EP2 ⚠️ | 3 | R | Status | Konfig-Code (live 6); in Doku nicht gelistet |
-| `44104` | Grenztemperatur | 3 | R/W | Temperatur | −20…40 °C · `0x8000` wenn inaktiv |
+| `44104` | Grenztemperatur | 3 | R/W | Temperatur | −25…40 °C · `0x8000` = aus (das Menü des Reglers bietet *Aus*) |
 | `44105` | Bivalenztemperatur | 3 | R/W | Temperatur | −20…40 °C (live −20,0) |
 | `44106` | Bivalenztemperatur WW | 3 | R/W | Temperatur | −20…40 °C (live −20,0) |
 

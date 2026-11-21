@@ -14,19 +14,28 @@ its own. The wire is handled by the
 library, which Home Assistant installs with its `modbus` integration.
 
 **Upgrading:** update Home Assistant to 2026.9.0 or later first, then install
-2.0 or later and restart. Existing entries migrate on first start; an entry
+2.0 or later and restart. Existing 1.x entries migrate on first start; an entry
 keeps the host and port you configured. If the controller does not answer
 during setup, Home Assistant retries.
+
+If you first added your heat pump with an upstream 2.0 prerelease (RC0, RC01
+or QUICK_TEST), keep a Home Assistant backup before switching. Such an entry
+starts, but those releases named their entities differently: they are
+created anew, with new entity IDs and without their history, and automations
+or dashboards have to point to the new ones. The old entities stay listed as
+no longer provided; delete them once nothing uses them. With two heat pumps
+set up that way, delete the second entry and add it again with a device
+postfix of its own; otherwise it starts with almost no entities. The
+migration also removes the prerelease's web-interface login and the heat
+pump's MAC address from the entry.
 
 ### What stays
 
 - The entities, their unique IDs and history - except the web-interface
   entities of 1.x, which the migration removes together with the stored
-  web-interface login (their empty devices go too since 2.1.2, also from an
+  web-interface login (their empty devices go too since 2.1.2b1, also from an
   entry migrated before), and except where the
-  recorder notices below say otherwise. Coming from the upstream 2.0
-  pre-release, the migration also removes its web-interface login and the
-  heat pump's MAC address from the entry (since 2.1.2).
+  recorder notices below say otherwise.
 - The entity IDs you chose. One exception: an ID of the three relabelled
   second-heat-source counters that ends in the old label, such as
   `..._switching_cycles_e_heating_2`, takes the new label - also when you
@@ -34,7 +43,9 @@ during setup, Home Assistant retries.
   one and the log says so.
 - The shipped power map you selected. A power map of your own has to be
   compiled once (see [How Data Updates](How-Data-Updates#a-map-of-your-own)); until then the
-  heating power reads unknown.
+  heating power reads unknown. Keep it in `<config>/weishaupt_modbus/kennfeld/`,
+  which updates leave alone; an update through HACS deletes a map kept in
+  the integration's own folder.
 
 ### What is gone
 
@@ -98,7 +109,8 @@ The recorder raises a notice once per sensor whose statistics changed; open
 - **Settings the controller only reports, and registers without a known
   meaning,** moved to the *Diagnostic* category; they no longer appear on automatically generated dashboards.
 - **A power map of your own compiled before 2.0.2** carries its file name in
-  the picture's title; compile it again if that name should not be public.
+  the picture's title; compile it again with `pygal` installed if that name
+  should not be public.
 
 **From 2.0.2 to 2.1**
 
@@ -157,3 +169,23 @@ The recorder raises a notice once per sensor whose statistics changed; open
   `io_konf_in_20` is now `20`, `io_konf_in_21` is now `21`.
 - **The web interface's new pages and the modulation switch** come to an
   existing web interface entry after *Reconfigure*.
+
+**From 2.1.2b3 to the current version**
+
+- **A power map of your own:** before you update, copy it (and its `.svg`)
+  out of `custom_components/weishaupt_modbus/kennfeld/` into
+  `<config>/weishaupt_modbus/kennfeld/`; an update through HACS replaces the
+  integration's folder. Maps in the new folder are offered and kept (see
+  [How Data Updates](How-Data-Updates#a-map-of-your-own)).
+- **The limit temperature of the 2nd heat source** (44104) gets a switch
+  *Limit temperature active* and the range -25 to 40 °C; set to off at the
+  controller, its number no longer becomes unavailable.
+- **The PV power setpoint** (40002) no longer counts toward the daily write
+  limit.
+- **The heat output of a WEB 13/20** is calculated with the minimum curves of
+  its power map and reads higher at part load; its history shows a step.
+- **Names:** in Dutch the operating status is *Bedrijfsstatus* and the SG
+  Ready inputs *SG-Ready 1/2*; in German the buffer temperature is
+  *Puffertemperatur*. Entity IDs stay.
+- **The web interface's settings written (total)** can drop by one when the
+  controller turns a save away.

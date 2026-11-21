@@ -2,10 +2,10 @@
 
 Every entity the integration can create, with the register or web-interface
 value behind it. A heat pump entry with all five heating circuits switched on
-creates 214 entities, 22 of them per heating circuit; its web
+creates 215 entities, 22 of them per heating circuit; its web
 interface entry, on a WBB with the modulation switched off, adds 54. The tables below are generated from a
-full setup of the integration, so they match the code of the release they
-were built from. Switched on in its options, the modulation adds the choice
+full setup of the integration, so they match the code they were built
+from. Switched on in its options, the modulation adds the choice
 *Hot water modulation* (*Wärmepumpe › Modulation*); an Evoblock's other
 values are listed under [Web Interface](Web-Interface#what-it-reads).
 
@@ -86,7 +86,7 @@ the project's WBB.
 | 33107 | Compressor suction gas temp<br>*Verdichtersauggastemp* | °C |  |
 | 33108 | Hydraulic separator temperature<br>*Weichentemperatur* | °C |  |
 | 33109 | Request(feed regenerative)<br>*Anforderung(Vorlauf regenerativ)* | °C |  |
-| 33110 | Buffer temperature<br>*Puffertemperatur?* | °C |  |
+| 33110 | Buffer temperature<br>*Puffertemperatur* | °C |  |
 | 33111 | Outlet flow temperature (B7)<br>*Vorlauftemperatur Austritt (B7)* | °C |  |
 | 33126 | Electrical power<br>*Elektrische Leistung* | W |  |
 | 43101 | Configuration<br>*Konfiguration* | - | sensor (setting, read only); diagnostic |
@@ -156,7 +156,8 @@ Circuits 2 to 5 have the same entities on the devices *WH Heating circuit2* to *
 | 44101 | W2_Configuration<br>*W2_Konfiguration* | - | sensor (setting, read only); diagnostic |
 | 44102 | Configuration EP1<br>*Konfiguration EP1* | - | sensor (setting, read only); diagnostic |
 | 44103 | Configuration EP2<br>*Konfiguration EP2* | - | sensor (setting, read only); diagnostic |
-| 44104 | Limit temperature<br>*Grenztemperatur* | °C | number; -20 to 40, step 0.5 |
+| 44104 | Limit temperature<br>*Grenztemperatur* | °C | number; -25 to 40, step 0.5 |
+| 44104 | Limit temperature active<br>*Grenztemperatur aktiv* | - | switch; switches the setpoint off and on |
 | 44105 | Bivalence temperature<br>*Bivalenztemperatur* | °C | number; -20 to 40, step 0.5 |
 | 44106 | Bivalence temperature HW<br>*Bivalenztemperatur WW* | °C | number; -20 to 40, step 0.5 |
 

@@ -176,7 +176,8 @@ offered only where it does: an entry added before 2.1.2b3 shows it after
   circuit's minimum flow temperature; once switched on, the hot water
   modulation.
 - **Settings written** (diagnostic): in total and today, carried over
-  restarts and shown while the polling is paused.
+  restarts and shown while the polling is paused. A save the controller
+  turned away is taken back, so the total can drop by one.
 - **The polling itself** (diagnostic): the answer time, which is the slowest
   answer since the round before - a setting written in between counts too -
   and the counts of requests, logins, pages that came incomplete and failed
@@ -223,11 +224,13 @@ For all three:
   succession make one write, of the last value; each setting waits on its
   own. A change made while a write runs is written after it.
 - The write reads the setting's page and its form fresh, sends the form once
-  and reads the page back. It sends nothing when the form does not match the
-  value shown or does not offer the new value. The modulation's page is its
+  and reads the page back. A form that does not match the value shown is
+  asked for once more; it sends nothing when the form still does not match or
+  does not offer the new value. The modulation's page is its
   own form: only that form counts, before the save and after it, and another
   one served in its place is neither read nor sent. A value the controller
-  already shows is not written. Neither is a setting whose row on the page
+  already shows is not written, also once the daily limit is reached.
+  Neither is a setting whose row on the page
   shares its link with another row: which of the two the form would save
   cannot be told.
 - A value off the steps (a power limit that is no whole percent, a minimum
@@ -237,12 +240,15 @@ For all three:
   available, so a value can be set without a reading. A refused or failed
   write says why: the daily limit reached, polling paused, the login refused,
   the entry reloading after pages were left out, a form that could not be
-  read or does not match, a save the controller did not confirm, or another
-  value read back.
+  read, did not match the value shown or does not offer the value, a save
+  that ended in an expired session (try again), a save whose outcome is
+  unclear (check the value after the next reading), or another value read
+  back.
 - The save is never repeated. When its outcome is unclear, the next reading
   shows what the controller holds.
 - Each write is treated like an EEPROM write: the three settings share the
-  daily limit in the options, 10 settings written a day by default.
+  daily limit in the options, 10 settings written a day by default. A save
+  the controller turned away because its session had ended does not count.
 
 ## How gently it asks
 
@@ -331,7 +337,10 @@ be added. The integration needs the controller's menu and value titles, and
   enter the heat pump's address: no Python is needed. On its first start it
   downloads the official portable Python from python.org (about 11 MB) into
   `tools\python`, checks it against the checksum python.org publishes and runs
-  nothing else; nothing is installed, and deleting that folder removes it.
+  nothing else; nothing is installed, and deleting that folder removes it,
+  together with a `python-setup-…` folder a broken-off start may leave.
+  A `tools\python` folder it did not put there is left alone: move it away
+  first.
   Elsewhere run `python tools/webif_capture.py <address of the heat pump>`
   (Python 3.10 or newer).
 - It asks for the user and the password and opens six pages. It finds the menu
@@ -347,11 +356,12 @@ be added. The integration needs the controller's menu and value titles, and
   leaves out any it does not find, without asking: their menus list Reset too.
 - When the controller serves a page half or does not answer, it rests a minute
   and goes on, ten times at most: a run takes one to two minutes, one the
-  controller keeps failing up to about an hour.
+  controller keeps failing up to about an hour. A page it needs that answers
+  "not found" twice ends the run with a request to report it.
 - The file it writes holds the titles, the values of the pages the
   integration reads, the choices the modulation offers (not the one set), and
-  which of the seven pages it left out: not shown, or shown in a shape it
-  could not read. On those seven it
+  which of the seven pages it left out (because it was not shown, could not
+  be read or answered "not found"). On those seven it
   keeps a value only as a number with its unit and writes any other text,
   such as a name given to a circuit, as `(text)`; one that does not fit
   twice is left out. The tool adds no address, credentials or page address,

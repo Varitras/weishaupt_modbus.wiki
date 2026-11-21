@@ -27,7 +27,7 @@ Consolidated from the official data-point list **83807301** (1/2025-11), the man
 |---|---|---|
 | Temperature | signed short | **−500…5000 = −50.0…500.0 °C (÷10)** |
 | Percent / humidity | unsigned short | 0…100 % · `0xFFFF` (65535) = no value |
-| Setpoint | signed short | −32768 = no setpoint demand active · 1 = same · 50…5000 = 5.0…500.0 °C (2025 list). For the writable setpoints with an "off" (41109–41112, 42105) `0x8000` is a settable state: the controller's menu offers *Aus* beside the value |
+| Setpoint | signed short | −32768 = no setpoint demand active · 1 = same · 50…5000 = 5.0…500.0 °C (2025 list). For the writable setpoints with an "off" (41109–41112, 42105, 44104) `0x8000` is a settable state: the controller's menu offers *Aus* beside the value |
 | Heating curve | unsigned short | 0 = OFF · 5…150 = 0.05…1.50 (÷100) |
 | Flow rate | unsigned short | ÷100 → m³/h |
 | Energy | unsigned short | 0…65535 kWh (16-bit, overflows!) |
@@ -165,7 +165,7 @@ HC2–4: same registers with offset **+100 / +200 / +300** (data-point list). HC
 | `44101` | W2 configuration | 3 | R | Status | config code · 255 = not present (live) |
 | `44102` | Configuration EP1 ⚠️ | 3 | R | Status | config code (live 5); not listed in docs |
 | `44103` | Configuration EP2 ⚠️ | 3 | R | Status | config code (live 6); not listed in docs |
-| `44104` | Limit temperature | 3 | R/W | Temperature | −20…40 °C · `0x8000` if inactive |
+| `44104` | Limit temperature | 3 | R/W | Temperature | −25…40 °C · `0x8000` = off (the controller menu offers *Aus*) |
 | `44105` | Bivalence temperature | 3 | R/W | Temperature | −20…40 °C (live −20.0) |
 | `44106` | Bivalence temperature DHW | 3 | R/W | Temperature | −20…40 °C (live −20.0) |
 

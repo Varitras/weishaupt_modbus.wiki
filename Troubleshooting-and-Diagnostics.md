@@ -50,7 +50,8 @@ debug logging, to see them.
 ## A write is refused
 
 The value is outside the range the controller currently allows, or the daily
-write limit from the options is reached (see [Installation and Setup](Installation-and-Setup#options)).
+write limit from the options is reached (see [Installation and Setup](Installation-and-Setup#options));
+the PV power setpoint (40002) does not count toward it.
 A system operation mode the controller does not offer is not
 refused but ignored by the controller (see [How Data Updates](How-Data-Updates#writes-and-the-eeprom)).
 

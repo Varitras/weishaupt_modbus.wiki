@@ -47,16 +47,16 @@ Modbus reached the registers within one to two minutes on the tested WBB.
   mode again after the next poll. Weishaupt's
   data-point list marks *Automatic* and *Cooling* "bei Kühlfreigabe".
 - **The EEPROM** is rated by Weishaupt for 100 000 writes over its lifetime.
-  Two diagnostic sensors on the *WH System* device count the writes that
-  went out, in total and today - a write whose answer was lost or no longer
+  Two diagnostic sensors on the *WH System* device count the writes of
+  stored settings that went out, in total and today - a write whose answer was lost or no longer
   waited for counts too, since the controller may have stored it, and so does
   one whose connection failed, which looks the same. The counts are kept with
   the entry, not in the sensors: they carry over restarts and reloads, also
   with the sensors disabled, and go when the entry is removed. The options
   set a warning threshold and a daily limit.
-- Trigger automations that set values on a change (a PV surplus, a tariff
-  switch), not on a schedule: every write that changes a value costs an
-  EEPROM write.
+- Trigger automations that change stored settings only when the value changes.
+  The controller keeps the PV power setpoint (register 40002) in RAM, not in
+  the EEPROM: its writes are not counted and do not use up the daily limit.
 
 The integration registers no actions of its own. Values are written with Home
 Assistant's standard actions: `number.set_value`, `select.select_option`,
@@ -65,11 +65,12 @@ Assistant's standard actions: `number.set_value`, `select.select_option`,
 ## Special values
 
 - **Setpoints that can be switched off.** The constant flow temperatures, the
-  summer/winter switchover and the SG-Ready boost can be switched off at the
-  controller; the register then reports an "off" word (0x8000) instead of a
+  summer/winter switchover, the SG-Ready boost and the limit temperature of
+  the 2nd heat source can be switched off at the controller; the register then reports an "off" word (0x8000) instead of a
   temperature. Each comes as a number and a switch (`… active`):
   the number reads unknown while the setpoint is off, the switch turns it off
-  and back on. Turning on restores the value it held before, also after a
+  and back on; the switch reads unknown while the register gives neither a
+  value nor the off word. Turning on restores the value it held before, also after a
   reload or a restart; the lowest allowed one only when the switch never saw
   a value.
 - **Reported setpoints.** The room, flow and hot-water setpoints the
@@ -97,7 +98,12 @@ The heat output (*Wärmeleistung*) is calculated, not measured: from the power
 request (33103), the air intake temperature (30002, the air the heat pump
 draws its heat from) and the flow temperature, through a grid per model read
 from the graphs in Weishaupt's documentation. It is an
-estimate, not a measurement.
+estimate, not a measurement. For most maps it is the request's share of the
+maximum output. On the WEB 13/20 that read too low at part load, so its map
+also carries minimum curves, read from its datasheet's diagram; for it the
+heat output is minimum + request × (maximum − minimum), and 0 W at 0 %
+request. That formula was checked on one WEB 13/20 only; on a WBB it read
+far too high, so the other maps keep the request's share.
 
 The integration ships these grids:
 
@@ -128,14 +134,23 @@ copy the closest one, adjust `known_x`, `known_y` and `known_t` from your
 documentation and compile it once with `.github/scripts/compile_kennfeld.py`
 from the repository (needs `numpy`; with `scipy` the curve between your
 points is smooth, without it a straight line; `pygal` draws the preview
-picture). Keep the copy beside the shipped ones, in
-`custom_components/weishaupt_modbus/kennfeld/` of the configuration
-directory, under a name ending in `kennfeld.json`: only those are offered,
-and the picture is found as the `.svg` of the same name. The integration only
-reads compiled grids. Contributions of new grids are welcome.
+picture). Put the compiled copy in the folder `weishaupt_modbus/kennfeld/` of
+the configuration directory (create it; the path is
+`<config>/weishaupt_modbus/kennfeld/`), under a name ending in
+`kennfeld.json` (only those are offered), with its picture as the `.svg` of
+the same name. The integration only reads compiled grids. *Reconfigure* then
+offers your map beside the shipped ones; one with the name of a shipped map
+is used in its place.
 
-A map compiled before 2.0.2 carries its file name in the picture's title;
-compile it again if that name should not be public.
+That folder is outside `custom_components`, so an update of the integration,
+also through HACS, keeps your map. Do not put it into
+`custom_components/weishaupt_modbus/kennfeld/`: an update through HACS
+replaces that folder. Contributions of new grids are welcome.
+
+A map compiled before 2.0.2 carries its file name in the picture's title.
+To replace that title, compile the map with `pygal` installed and check the new
+SVG before sharing it. Without `pygal`, the compiler removes the existing SVG,
+and the dashboard shows no picture until one is drawn.
 
 ### The preview picture
 
