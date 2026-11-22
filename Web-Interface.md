@@ -13,7 +13,8 @@ Nothing else is written.
 This part is experimental. The controller's web server is slow and now and
 then answers with an incomplete page: on the tested WBB about one first
 answer in five came
-broken, and one immediate retry rescued nearly all. Upstream
+broken, and one immediate retry rescued nearly all; on an Evoblock WEB 13/20
+7.9 % of 9 280 requests came incomplete and 0.9 % failed. Upstream
 issue #159 reports web interfaces that crashed and impaired the controller
 until a power cycle; the cause is unproven. The integration therefore asks
 little and pauses on its own when the answers go wrong, until they come right
