@@ -207,10 +207,10 @@ Circuits 2 to 5 have the same entities on the devices *WH Heating circuit2* to *
 |---|---|---|---|
 | 35101 | SG-Ready 1 | - |  |
 | 35102 | SG-Ready 2 | - |  |
-| 35103 | Input H1.2<br>*Eingang H1.2* | °C |  |
-| 35104 | Input H1.3<br>*Eingang H1.3* | °C |  |
-| 35105 | Input H1.4<br>*Eingang H1.4* | °C |  |
-| 35106 | Input H1.5<br>*Eingang H1.5* | °C |  |
+| 35103 | Input H1.2<br>*Eingang H1.2* | - |  |
+| 35104 | Input H1.3<br>*Eingang H1.3* | - |  |
+| 35105 | Input H1.4<br>*Eingang H1.4* | - |  |
+| 35106 | Input H1.5<br>*Eingang H1.5* | - |  |
 | 35107 | Input DE1<br>*Eingang DE1* | - |  |
 | 35108 | Input DE2<br>*Eingang DE2* | - |  |
 | 45101 | Conf. Input SGR1<br>*Konf. Eingang SGR1* | - | sensor (setting, read only); diagnostic |

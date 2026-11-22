@@ -88,11 +88,8 @@ The recorder raises a notice once per sensor whose statistics changed; open
   and cycles had swapped names) and on a few unit-less rows (an empty unit
   became none): choose to update the unit of the recorded statistics - the
   history is the register's and stays.
-- **A changed unit on H1.2 to H1.5:** they read °C now, as the data-point list
-  says. 1.x recorded their raw register words - tenths of a
-  degree, and 32768 without a sensor - so delete their old
-  statistics instead; with the unit updated they would read ten times too
-  high.
+- **H1.2 to H1.5** read off/on now and keep no long-term statistics: delete
+  their old statistics.
 - **A removed state class on the seven "... yesterday" energy sensors:** a
   yesterday's value is no growing total, so they keep no long-term statistics
   any more. Delete their old statistics; the matching "... today"
@@ -189,3 +186,6 @@ The recorder raises a notice once per sensor whose statistics changed; open
   *Puffertemperatur*. Entity IDs stay.
 - **The web interface's settings written (total)** can drop by one when the
   controller turns a save away.
+- **The H1 inputs** (*Input H1.2* to *H1.5*) read off/on instead of a
+  temperature that never had a value. Delete their old statistics under
+  *Developer tools → Statistics*.
