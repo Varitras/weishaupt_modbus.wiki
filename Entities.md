@@ -33,7 +33,9 @@ Entities marked *disabled by default* are created but disabled; enable them
 on the device page under the disabled entities. Two such registers
 are in no Weishaupt data-point list: 31106 (per circuit) repeats
 the circuit's operating mode, and 36801 has no known meaning and reads 0 on
-the project's WBB.
+the project's WBB. The yearly energies (36104 and the other `… Jahr` rows)
+and the annual performance factor are disabled by default too: they read 0
+on every controller seen so far (see [[How Data Updates]]).
 
 ## Reading the tables
 
@@ -165,38 +167,38 @@ Circuits 2 to 5 have the same entities on the devices *WH Heating circuit2* to *
 
 | Register | Entity | Unit | Type, values, notes |
 |---|---|---|---|
-| - | Annual performance factor<br>*Jahresarbeitszahl* | - | sensor (calculated) |
+| - | Annual performance factor<br>*Jahresarbeitszahl* | - | sensor (calculated); disabled by default |
 | - | Monthly performance factor<br>*Monatsarbeitszahl* | - | sensor (calculated) |
 | - | Daily performance factor yesterday<br>*Tagesarbeitszahl gestern* | - | sensor (calculated) |
 | - | Daily performance factor today<br>*Tagesarbeitszahl heute* | - | sensor (calculated) |
 | 36101 | Total energy today<br>*Gesamt Energie heute* | kWh |  |
 | 36102 | Total energy yesterday<br>*Gesamt Energie gestern* | kWh |  |
 | 36103 | Total energy month<br>*Gesamt Energie Monat* | kWh |  |
-| 36104 | Total energy year<br>*Gesamt Energie Jahr* | kWh |  |
+| 36104 | Total energy year<br>*Gesamt Energie Jahr* | kWh | disabled by default |
 | 36201 | Heating energy today<br>*Heizen Energie heute* | kWh |  |
 | 36202 | Heating energy yesterday<br>*Heizen Energie gestern* | kWh |  |
 | 36203 | Heating energy month<br>*Heizen Energie Monat* | kWh |  |
-| 36204 | Heating energy year<br>*Heizen Energie Jahr* | kWh |  |
+| 36204 | Heating energy year<br>*Heizen Energie Jahr* | kWh | disabled by default |
 | 36301 | Hot water energy today<br>*Warmwasser Energie heute* | kWh |  |
 | 36302 | Hot water energy yesterday<br>*Warmwasser Energie gestern* | kWh |  |
 | 36303 | Hot water energy month<br>*Warmwasser Energie Monat* | kWh |  |
-| 36304 | Hot water energy year<br>*Warmwasser Energie Jahr* | kWh |  |
+| 36304 | Hot water energy year<br>*Warmwasser Energie Jahr* | kWh | disabled by default |
 | 36401 | Cooling energy today<br>*Kühlen Energie heute* | kWh |  |
 | 36402 | Cooling energy yesterday<br>*Kühlen Energie gestern* | kWh |  |
 | 36403 | Cooling energy month<br>*Kühlen Energie Monat* | kWh |  |
-| 36404 | Cooling energy year<br>*Kühlen Energie Jahr* | kWh |  |
+| 36404 | Cooling energy year<br>*Kühlen Energie Jahr* | kWh | disabled by default |
 | 36501 | Defrost energy today<br>*Abtauen Energie heute* | kWh |  |
 | 36502 | Defrost energy yesterday<br>*Abtauen Energie gestern* | kWh |  |
 | 36503 | Defrost energy month<br>*Abtauen Energie Monat* | kWh |  |
-| 36504 | Defrost energy year<br>*Abtauen Energie Jahr* | kWh |  |
+| 36504 | Defrost energy year<br>*Abtauen Energie Jahr* | kWh | disabled by default |
 | 36601 | Total energy II today<br>*Gesamt Energie II heute* | kWh |  |
 | 36602 | Total energy II yesterday<br>*Gesamt Energie II gestern* | kWh |  |
 | 36603 | Total energy II month<br>*Gesamt Energie II Monat* | kWh |  |
-| 36604 | Total energy II year<br>*Gesamt Energie II Jahr* | kWh |  |
+| 36604 | Total energy II year<br>*Gesamt Energie II Jahr* | kWh | disabled by default |
 | 36701 | Electr. energy today<br>*Elektr. Energie heute* | kWh |  |
 | 36702 | Electr. energy yesterday<br>*Elektr. Energie gestern* | kWh |  |
 | 36703 | Electr. energy month<br>*Elektr. Energie Monat* | kWh |  |
-| 36704 | Electr. energy year<br>*Elektr. Energie Jahr* | kWh |  |
+| 36704 | Electr. energy year<br>*Elektr. Energie Jahr* | kWh | disabled by default |
 | 36801 | Adr. 36801 | - | disabled by default, diagnostic |
 
 ## Input/output

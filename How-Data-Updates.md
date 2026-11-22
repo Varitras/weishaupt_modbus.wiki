@@ -173,7 +173,8 @@ image: /local/local/weishaupt_modbus_powermap.svg
   rows) answer but stay at 0 on every controller seen so far (a WBB and two
   Evoblocks), also after years of operation; the yearly total exists only on the display, in the WEM portal
   and in the web interface. The yearly performance factor over Modbus therefore
-  has no value.
+  has no value. These entities are created disabled; an entry set up before
+  keeps them as they were.
 - **Performance factors** over Modbus are heat energy divided by electrical
   energy, and both registers count whole kWh. A factor is therefore shown only
   from 5 kWh of electricity on - unknown before that, as on most hot-water-only
