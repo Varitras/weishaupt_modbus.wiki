@@ -170,8 +170,8 @@ image: /local/local/weishaupt_modbus_powermap.svg
 ## Known limits of the values
 
 - **Yearly energies.** The yearly registers (36104 and the other `… Jahr`
-  rows) answer but stay at 0 on every controller seen so far, also after years
-  of operation; the yearly total exists only on the display, in the WEM portal
+  rows) answer but stay at 0 on every controller seen so far (a WBB and two
+  Evoblocks), also after years of operation; the yearly total exists only on the display, in the WEM portal
   and in the web interface. The yearly performance factor over Modbus therefore
   has no value.
 - **Performance factors** over Modbus are heat energy divided by electrical

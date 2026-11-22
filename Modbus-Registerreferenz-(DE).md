@@ -116,7 +116,7 @@ HK2–4: gleiche Register mit Offset **+100 / +200 / +300** (Datenpunktliste). H
 | `33106` | Verdampfungstemperatur ⚠️ | 4 | R | Temperatur | undokumentiert; live plausibel |
 | `33107` | Verdichtersauggastemp. ⚠️ | 4 | R | Temperatur | undokumentiert; live plausibel |
 | `33108` | Weiche | 4 | R | Temperatur | −50…500 °C (2025 offiziell) |
-| `33109` | Regenerativ (Anforderung Vorlauf) | 4 | R | Temperatur | −50…500 °C (2025 offiziell) |
+| `33109` | Regenerativ (Anforderung Vorlauf) | 4 | R | Temperatur | −50…500 °C (2025 offiziell). Eine Evoblock WEB 13/20 ohne diesen Fühler liest `0x8000` |
 | `33110` | Puffer | 4 | R | Temperatur | −50…500 °C (2025 offiziell). Ohne Pufferfühler liest es 0, nicht `0x8000` (eine WBB und eine Evoblock WEB 13/20); die Integration zeigt dann keinen Wert |
 | `33111` | Summenvorlauf (B7) | 4 | R | Temperatur | −50…500 °C (2025 offiziell) · im Handbuch „Vorlauffühler Austritt (B7)“, die Vorlauftemperatur des Heizkreises. 0,1-K-Schritte, **aber vom Regler nur alle ~3 Minuten aktualisiert** (live, Oktober 2026): gegen den laufend aktualisierten Rücklauf ergibt B7 − 33105 beim Anlaufen negative und nach dem Stopp zweistellige Spreizungen. Im Ruhezustand gleich 33104 |
 | `33126` | Elektrische Leistungsaufnahme ⚠️ | 4 | R | Zahl, W | 0…65535 W, im Stillstand 0; nirgends dokumentiert. An einer WBB 12 gegen einen externen Zähler geprüft (Heizbetrieb bis 1 kW): folgt ihm mit r = 0,97, etwa 80 W darunter – Umwälzpumpe und Regler sind nicht enthalten. Ältere Firmware liefert es vermutlich nicht (unbestätigt). evcc liest es genauso. An einer Evoblock WEB 13/20 lagen die Tagesmittel 85–115 W unter einem externen Zähler, der zusätzlich zwei Heizkreispumpen (je unter 20 W) misst. |
@@ -206,7 +206,7 @@ Alle FC4, R, unsigned 0…65535 kWh. Suffix: `x1` = heute · `x2` = gestern · `
 | `36701`–`36704` | Elektrische Energie ⚠️ | kWh · undokumentiert — nützlich für COP / Arbeitszahl |
 | `36801` | unbekannt ⚠️ | antwortet (live 0); Bedeutung unklar |
 
-> ⚠️ **Jahresregister (x4) liefern 0** an jedem bisher gesehenen Regler - eine WBB nach mehreren Betriebsjahren (Display und Portal zeigen 6705 kWh) und der Evoblock-WEB-Scan in Upstream #193. Ein Scan über den ganzen Adressraum fand die Jahressumme in keinem anderen Register. `36x04` als nicht bedient betrachten; die Jahressumme gibt es nur im Display, im WEM-Portal und in der lokalen Weboberfläche (Info › Statistik, mit drei Nachkommastellen).
+> ⚠️ **Jahresregister (x4) liefern 0** an jedem bisher gesehenen Regler - eine WBB nach mehreren Betriebsjahren (Display und Portal zeigen 6705 kWh) der Evoblock-WEB-Scan in Upstream #193 und eine Evoblock WEB 13/20 (WEB CPU V5.7), deren Tages- und Monatsregister zählen. Ein Scan über den ganzen Adressraum fand die Jahressumme in keinem anderen Register. `36x04` als nicht bedient betrachten; die Jahressumme gibt es nur im Display, im WEM-Portal und in der lokalen Weboberfläche (Info › Statistik, mit drei Nachkommastellen).
 >
 > ℹ️ *Gesamt-Energie II* (366xx) war an der WBB identisch mit *Gesamt-Energie* (361xx) bei Abtau-Energie 0 - möglicherweise Gesamt inkl. Abtauen; unbestätigt. Gestern-Werte (x2) ändern sich einmal täglich und können fallen: kein steigender Zähler.
 

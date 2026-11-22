@@ -116,7 +116,7 @@ HC2–4: same registers with offset **+100 / +200 / +300** (data-point list). HC
 | `33106` | Evaporation temperature ⚠️ | 4 | R | Temperature | undocumented; plausible live |
 | `33107` | Compressor suction gas temp. ⚠️ | 4 | R | Temperature | undocumented; plausible live |
 | `33108` | Hydraulic separator | 4 | R | Temperature | −50…500 °C (2025 official) |
-| `33109` | Regenerative (flow demand) | 4 | R | Temperature | −50…500 °C (2025 official) |
+| `33109` | Regenerative (flow demand) | 4 | R | Temperature | −50…500 °C (2025 official). An Evoblock WEB 13/20 without that sensor reads `0x8000` |
 | `33110` | Buffer | 4 | R | Temperature | −50…500 °C (2025 official). Without a buffer sensor it reads 0, not `0x8000` (a WBB and an Evoblock WEB 13/20); the integration then shows no value |
 | `33111` | Common flow (B7) | 4 | R | Temperature | −50…500 °C (2025 official) · the manual's outlet flow sensor (B7), the heating circuit's flow temperature. 0.1 K steps, **but refreshed by the controller only every ~3 minutes** (live, October 2026): against the continuously refreshed return, B7 − 33105 goes negative while starting and double-digit after a stop. Equal to 33104 at rest |
 | `33126` | Electrical power consumption ⚠️ | 4 | R | Number, W | 0…65535 W, 0 at standstill; documented nowhere. Checked against an external meter on a WBB 12 (heating, up to 1 kW): tracks it with r = 0.97, about 80 W below — the circulation pump and the controller are not included. Older firmware may not serve it (unconfirmed). evcc reads it the same way. On an Evoblock WEB 13/20 the daily means were 85–115 W below an external meter that also counts two heating circuit pumps (under 20 W each). |
@@ -206,7 +206,7 @@ All FC4, R, unsigned 0…65535 kWh. Suffix: `x1` = today · `x2` = yesterday · 
 | `36701`–`36704` | Electrical energy ⚠️ | kWh · undocumented — useful for COP/SPF |
 | `36801` | unknown ⚠️ | responds (live 0); meaning unclear |
 
-> ⚠️ **Year registers (x4) read 0** on every controller seen - a WBB in service for years (display and portal show 6705 kWh) and the Evoblock WEB scan in upstream #193. A full-range scan found the yearly total in no other register. Treat `36x04` as not served; the yearly total exists on the display, in the WEM portal and in the local web interface only (Info › Statistik, three decimals).
+> ⚠️ **Year registers (x4) read 0** on every controller seen - a WBB in service for years (display and portal show 6705 kWh) the Evoblock WEB scan in upstream #193 and an Evoblock WEB 13/20 (WEB CPU V5.7), whose day and month registers count. A full-range scan found the yearly total in no other register. Treat `36x04` as not served; the yearly total exists on the display, in the WEM portal and in the local web interface only (Info › Statistik, three decimals).
 >
 > ℹ️ *Total energy II* (366xx) equalled *Total energy* (361xx) on the WBB with defrost energy at 0 - possibly total including defrost; unconfirmed. Yesterday (x2) values change once a day and can fall: not a rising meter.
 
