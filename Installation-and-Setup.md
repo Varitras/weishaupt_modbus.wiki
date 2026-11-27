@@ -93,6 +93,7 @@ reloads the integration.
 | Poll interval | 30 s | 5 - 600 s | How often all registers are read. |
 | Warn at this many writes per day | 50 | 0 - 100 000 | Logs a warning once when reached; 0 never warns. |
 | Refuse writes above this many per day | 0 (no limit) | 0 - 100 000 | Writes beyond it are refused until the next day; the PV power setpoint (40002) is not counted. Must not be below the warning threshold. |
+| Copy the power map picture for a dashboard card | off | on / off | Copies the picture under `www/local` for a picture card (see [How Data Updates](How-Data-Updates#the-preview-picture)); off removes it. |
 
 The web interface entry has options of its own (see [[Web Interface]]).
 

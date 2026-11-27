@@ -154,13 +154,20 @@ and the dashboard shows no picture until one is drawn.
 
 ### The preview picture
 
-The picture of the selected map is published as
-`www/local/weishaupt_modbus_powermap.svg` in the configuration directory
+The picture of the selected map is only for a dashboard card, and it is
+off by default. Switch on *Copy the power map picture for a dashboard card*
+in the entry's *Options*: the integration then copies it as
+`www/local/weishaupt_modbus_powermap.svg` into the configuration directory
 (with `_<postfix>` for a further pump), which Home Assistant serves as
-`/local/local/weishaupt_modbus_powermap.svg`. If the integration had to
-create `www/` itself, restart Home Assistant once so it serves the folder.
-Everything under `www/` can be fetched without logging in. A picture that
-carries script or links to the web is refused.
+`/local/local/weishaupt_modbus_powermap.svg`. Switching the option off
+removes the file. If the integration had to create `www/` itself, restart
+Home Assistant once so it serves the folder. Everything under `www/` can be
+fetched without logging in. A picture that carries script or links to the
+web is refused.
+
+Before this option, every installation published the picture. A dashboard
+card that shows it stays empty after the update until the option is
+switched on.
 
 ```yaml
 type: picture
