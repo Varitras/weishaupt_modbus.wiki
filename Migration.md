@@ -189,3 +189,14 @@ The recorder raises a notice once per sensor whose statistics changed; open
 - **The H1 inputs** (*Input H1.2* to *H1.5*) read off/on instead of a
   temperature that never had a value. Delete their old statistics under
   *Developer tools → Statistics*.
+- **The power map picture for a dashboard card** is no longer copied by
+  default. A picture card that shows it stays empty until you switch on
+  *Copy the power map picture for a dashboard card* in the entry's options
+  (see [How Data Updates](How-Data-Updates#the-preview-picture)).
+- **The buffer temperature** (33110) reads unavailable instead of 0.0 °C where
+  no buffer sensor is fitted.
+- **A pump that keeps the 2nd heat source temperatures at 44102-44104** (seen
+  on a WWP LS) can now be set up; before, its setup never finished. On 1.x the
+  entity *Limit temperature* of such a pump showed and set the DHW bivalence
+  temperature: its history jumps once, and an automation that sets it should
+  be checked (see [Entities](Entities#which-entities-your-heat-pump-gets)).
