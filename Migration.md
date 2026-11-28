@@ -193,10 +193,11 @@ The recorder raises a notice once per sensor whose statistics changed; open
   default. A picture card that shows it stays empty until you switch on
   *Copy the power map picture for a dashboard card* in the entry's options
   (see [How Data Updates](How-Data-Updates#the-preview-picture)).
-- **The buffer temperature** (33110) reads unavailable instead of 0.0 °C where
+- **The buffer temperature** (33110) reads unknown instead of 0.0 °C where
   no buffer sensor is fitted.
 - **A pump that keeps the 2nd heat source temperatures at 44102-44104** (seen
-  on a WWP LS) can now be set up; before, its setup never finished. On 1.x the
+  on a WWP LS) can now be set up; before, its setup never finished. Its EP1/EP2
+  configuration entities are removed. On 1.x the
   entity *Limit temperature* of such a pump showed and set the DHW bivalence
   temperature: its history jumps once, and an automation that sets it should
   be checked (see [Entities](Entities#which-entities-your-heat-pump-gets)).

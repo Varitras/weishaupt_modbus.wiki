@@ -169,7 +169,7 @@ HK2–4: gleiche Register mit Offset **+100 / +200 / +300** (Datenpunktliste). H
 | `44105` | Bivalenztemperatur | 3 | R/W | Temperatur | −20…40 °C (live −20,0) |
 | `44106` | Bivalenztemperatur WW | 3 | R/W | Temperatur | −20…40 °C (live −20,0) |
 
-> ⚠️ Die Hersteller-Doku (2022) listet Grenz-/Bivalenztemperatur auf 44102–44104 — real liegen sie auf **44104–44106** (EP1/EP2-Konfig dazwischen; live verifiziert).
+> ⚠️ Das ist die Belegung einer WBB und einer Evoblock (live verifiziert). Die Hersteller-Doku (2022) listet Grenz-/Bivalenztemperatur auf 44102–44104 ohne EP1/EP2, und eine WWP LS nutzt diese Belegung (44105/44106 abgelehnt). Die Integration erkennt bei jedem Laden, welche eine Pumpe hat.
 
 ---
 
@@ -226,11 +226,14 @@ Band mit derselben Exception.
 | Raum | Bänder |
 |---|---|
 | Input | 30001-30006 · 31101-31106 (+100 je Heizkreis 2-5) · 32101-32102 · 33101-33111 · 33126 · 34101-34107 · 35101-35108 · 36101-36104 … 36701-36704 · 36801 |
-| Holding | 40001-40002 · 41101-41112 (+100 je Heizkreis 2-5) · 42101-42105 · 43101-43110 · 44101-44103 · 44104-44106 · 45101-45108 |
+| Holding | 40001-40002 · 41101-41112 (+100 je Heizkreis 2-5) · 42101-42105 · 43101-43110 · 44101-44106 · 45101-45108 |
 
-Beachte die Trennung zwischen 44103 und 44104: ein Block über 44101-44106 wird
-abgelehnt. Die Bandliste wird in den Tests der Integration gegen die Adressen
-der Datenpunktliste geprüft (`tests/documented_registers.json`).
+44101-44106 ist an der WBB ein Band (nachgemessen im November 2026). Die
+Integration liest diese sechs Register trotzdem einzeln: ihre Belegung
+unterscheidet sich je Modell, und ein abgelehnter Block aus 3 Registern
+antwortet mit Code 6 („beschäftigt“), den die Modbus-Bibliothek wiederholt,
+bis der Lesezugriff abläuft. Die Bandliste der Integration wird in ihren Tests
+gegen die Adressen der Datenpunktliste geprüft (`tests/documented_registers.json`).
 
 ---
 

@@ -13,7 +13,8 @@ enabled devices in one pass.
 - **One read per address band.** The controller serves its registers in
   contiguous bands, and a read that crosses a band's end is answered with a
   broken exception frame. The integration reads each band in one request and
-  never across an end.
+  never across an end. It reads the 2nd heat source's 44101-44106 one by
+  one, as their layout differs between models.
 - **A band the controller refuses** - a module the heat pump does not have -
   marks its entities unavailable for that poll; the poll itself counts as
   good. It is logged at info level when the band goes and when it comes

@@ -169,7 +169,7 @@ HC2–4: same registers with offset **+100 / +200 / +300** (data-point list). HC
 | `44105` | Bivalence temperature | 3 | R/W | Temperature | −20…40 °C (live −20.0) |
 | `44106` | Bivalence temperature DHW | 3 | R/W | Temperature | −20…40 °C (live −20.0) |
 
-> ⚠️ The manufacturer docs (2022) list limit/bivalence temperature at 44102–44104 — they are actually at **44104–44106** (EP1/EP2 config in between; live-verified).
+> ⚠️ This is the layout of a WBB and an Evoblock (live-verified). The manufacturer docs (2022) list limit/bivalence temperature at 44102–44104 without EP1/EP2, and a WWP LS uses that layout (44105/44106 refused). The integration detects which one a pump has each time it loads.
 
 ---
 
@@ -225,11 +225,14 @@ generator on many units) answers the same exception for the whole band.
 | Space | Bands |
 |---|---|
 | Input | 30001-30006 · 31101-31106 (+100 per circuit, 2-5) · 32101-32102 · 33101-33111 · 33126 · 34101-34107 · 35101-35108 · 36101-36104 … 36701-36704 · 36801 |
-| Holding | 40001-40002 · 41101-41112 (+100 per circuit, 2-5) · 42101-42105 · 43101-43110 · 44101-44103 · 44104-44106 · 45101-45108 |
+| Holding | 40001-40002 · 41101-41112 (+100 per circuit, 2-5) · 42101-42105 · 43101-43110 · 44101-44106 · 45101-45108 |
 
-Note the split between 44103 and 44104: one block over 44101-44106 is refused.
-The band list is checked in the integration's tests against the addresses of
-the data-point list (`tests/documented_registers.json`).
+44101-44106 is one band on the WBB (re-measured November 2026). The
+integration still reads these six registers one at a time: their layout
+differs between models, and a refused 3-register block answers code 6
+("busy"), which the Modbus library retries until the read times out. The
+integration's band list is checked in its tests against the addresses of the
+data-point list (`tests/documented_registers.json`).
 
 ---
 
