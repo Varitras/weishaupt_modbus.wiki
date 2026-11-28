@@ -22,6 +22,15 @@ values are listed under [Web Interface](Web-Interface#what-it-reads).
 - **Heating power** (the estimated heat output) is calculated from the power
   map you picked; it reads unknown when the map cannot be loaded (see
   [[How Data Updates]]).
+- **Limit, bivalence and DHW bivalence temperature of the 2nd heat source**
+  sit at 44104-44106 on a WBB or an Evoblock, as in the table, with the EP1/EP2
+  configuration at 44102/44103. Some pumps (seen on a WWP LS) keep them at
+  44102-44104, refuse 44105/44106 and have no EP1/EP2. The integration checks
+  this each time it loads and reads and writes the right registers; there is
+  no setting for it. On such a pump the two EP1/EP2 entities are not created.
+  If the answers fit neither layout, the setup is retried. If all five
+  registers are refused, these five entities are left out until a later load
+  finds a layout.
 - Any other register range the controller refuses keeps its entities, which
   read unavailable; only a refused system range (30001-30006) counts as a
   connection failure.
