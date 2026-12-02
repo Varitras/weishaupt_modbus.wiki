@@ -152,7 +152,7 @@ The recorder raises a notice once per sensor whose statistics changed; open
   row and resumes by itself; its repair notice is a warning now (see
   [Web Interface](Web-Interface#how-gently-it-asks)).
 
-**From 2.1.2b2 or earlier to 2.1.2b3**
+**From 2.1.1, or a 2.1.2 beta before 2.1.2b3, to 2.1.2**
 
 - **The input configurations H1.2 to H1.5** show each input's function, such
   as *HK block*, instead of a number, and are named *Conf. Input*. Their
@@ -167,7 +167,7 @@ The recorder raises a notice once per sensor whose statistics changed; open
 - **The web interface's new pages and the modulation switch** come to an
   existing web interface entry after *Reconfigure*.
 
-**From 2.1.2b3 to the current version**
+**From 2.1.1 or any 2.1.2 beta to 2.1.2**
 
 - **A power map of your own:** before you update, copy it (and its `.svg`)
   out of `custom_components/weishaupt_modbus/kennfeld/` into

@@ -133,7 +133,8 @@ outdoor temperature averaged for the heating curve (*AT Mittelwert*, *AT
 Langzeitwert*; one Evoblock showed them alike on every circuit), and *2. WEZ*
 for the switching cycles of each heating rod stage (*Schaltspiele E1*, *E2*). Modbus carries
 neither. The dialog keeps such a page only when it reads it whole; an entry
-added before 2.1.2b3 reads them after *Reconfigure*. A WBB lists these pages
+added with 2.1.1 or earlier, or with a beta before 2.1.2b3, reads them after
+*Reconfigure*. A WBB lists these pages
 too, but their rows have not been seen there, so a WBB entry does not read them.
 
 An Evoblock's entry also reads the settings pages, searched one menu further
@@ -151,8 +152,8 @@ down, where the menus list them:
 So an Evoblock entry has 43 sensors with both Info pages, three more for each
 heating circuit's settings page and one more for the hot water's. These pages
 have been seen in German only, on circuits 2 and 3 of a WEB 13/20. They share
-one interval in the options. An entry added before 2.1.2b3 reads them after
-*Reconfigure*.
+one interval in the options. An entry added with 2.1.1 or earlier, or with a
+beta before 2.1.2b3, reads them after *Reconfigure*.
 
 On a WBB and an Evoblock, *Wärmepumpe › Modulation* sets the heat pump's
 output while the hot water loads: Automatik, or a fixed 50 to 100 % in steps
@@ -160,8 +161,8 @@ of 5. The option *Read and set the hot water modulation* is off by default;
 switched on, it adds the choice *Hot water modulation* and reads the page
 once an hour, as it costs a page more. Adding the entry, *Reconfigure* and a
 new login check whether the controller offers the page, and the option is
-offered only where it does: an entry added before 2.1.2b3 shows it after
-*Reconfigure* once.
+offered only where it does: an entry added with 2.1.1 or earlier, or with a
+beta before 2.1.2b3, shows it after *Reconfigure* once.
 
 - **Readings**: setpoint temperature, dynamic switching difference, pump M1
   speed, flow rate, diverter valve position, target and actual output, eight
